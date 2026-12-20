@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Trilha cibersegurança</title>
-<meta name="claude:search" content="Painel de estudos para aprender cibersegurança do zero até o pentest, em português, no estilo Apple com vidro líquido. Mostra anéis de progresso como os do Apple Watch, 8 fases com checklists, cursos gratuitos em ordem, 36 vídeos do YouTube, registro de horas com sequência de dias, plataformas de prática, plano de empresa e rotina semanal. Visual preto e branco, com seções alternando fundo preto e claro, painéis de vidro translúcido e anéis coloridos.">
+<meta name="claude:search" content="Painel de estudos para aprender cibersegurança do zero até o pentest, em português, no estilo Apple com vidro líquido. Mostra anéis de progresso como os do Apple Watch, 8 fases com checklists, cursos gratuitos em ordem, vídeo em português para cada assunto, mini provas por fase, registro de horas com sequência de dias, plataformas de prática, plano de empresa e rotina semanal. Visual preto e branco, com seções alternando fundo preto e claro, painéis de vidro translúcido e anéis coloridos.">
 <meta name="description" content="Trilha de estudos em cibersegurança do zero ao pentest: fases, cursos gratuitos em ordem, vídeos e registro de estudo.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23ff375f' stroke-width='4' stroke-dasharray='60 82' stroke-linecap='round' transform='rotate(-90 16 16)'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%2364d2ff' stroke-width='4' stroke-dasharray='30 44' stroke-linecap='round' transform='rotate(-90 16 16)'/%3E%3C/svg%3E">
@@ -117,7 +117,7 @@ nav.top .pct{font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px
     <div>
       <div class="kick">Trilha de cibersegurança</div>
       <h1>Do zero ao pentest.</h1>
-      <p class="lead">Oito fases, oito cursos gratuitos com certificado, 36 vídeos e prática legal. Marque cada passo e veja os anéis fecharem.</p>
+      <p class="lead">Oito fases em passo a passo: vídeo de cada assunto, curso, prática e mini prova. Tudo em português, tudo gratuito.</p>
       <div class="acts"><a class="btn pri" id="nowGo" href="#fases">Continuar estudando</a><a class="btn" href="#estudo">Registrar estudo</a></div>
     </div>
     <div>
@@ -130,7 +130,7 @@ nav.top .pct{font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px
         <div class="rc"><b id="heroPct">0%</b><span>da trilha</span></div>
       </div>
       <div class="rk">
-        <div class="g a"><b id="kA">0/0</b><span>Tópicos</span></div>
+        <div class="g a"><b id="kA">0/0</b><span>Assuntos</span></div>
         <div class="g b"><b id="kB">0/36</b><span>Vídeos</span></div>
         <div class="g c"><b id="kC">0 h</b><span>Semana, meta 10 h</span></div>
       </div>
@@ -180,7 +180,36 @@ nav.top .pct{font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px
 .ph[open] .chev{transform:rotate(180deg)}
 .ph::details-content{height:0;overflow:clip;transition:height .55s var(--ease),content-visibility .55s allow-discrete}
 .ph[open]::details-content{height:auto}
-.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:6px 22px 26px}
+.body{padding:6px 22px 26px;max-width:860px}
+.steps{list-style:none;margin:10px 0 0;padding:0}
+.stp{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;position:relative;padding-bottom:26px}
+.stp::before{content:"";position:absolute;left:19px;top:44px;bottom:4px;width:2px;background:var(--line)}
+.stp:last-child::before{display:none}
+.sn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--acc);color:var(--accInk)}
+.sc h4{margin:7px 0 2px!important;font-size:20px!important;font-weight:700!important;color:var(--ink)!important;letter-spacing:-.025em}
+.hint{margin:0 0 10px;font-size:14px;color:var(--mut)}
+.tx{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.vlk{display:flex;gap:12px;align-items:center;padding:10px 14px 10px 10px;border-radius:16px;background:var(--soft);text-decoration:none!important;color:var(--ink);transition:background .25s,transform .3s var(--ease)}
+.vlk:hover{background:var(--soft2);transform:translateX(3px)}
+.vlk svg{flex:none;width:34px;height:34px;color:var(--ink)}
+.vlk b{display:block;font-weight:500;font-size:15px;line-height:1.3}
+.vlk em{font-style:normal;font-size:13px;color:var(--mut)}
+.pcrs{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:18px;background:var(--soft);margin-bottom:8px}
+.pcrs b{display:block;font-weight:600}.pcrs a{color:var(--ink)}
+.pcrs span{font-size:14px;color:var(--mut)}
+.pcrs .sel{min-width:200px}
+ul.sb{margin:0;padding-left:20px}ul.sb li{margin:7px 0}
+.quiz fieldset{border:1px solid var(--line);border-radius:18px;padding:12px 16px 10px;margin:0 0 10px;transition:border-color .3s}
+.quiz legend{font-weight:600;padding:0 6px;line-height:1.35}
+.op{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;cursor:pointer;font-size:15px;border-radius:10px}
+.op:hover{background:var(--soft)}
+.op input{margin:2px 0 0;accent-color:var(--acc);width:18px;height:18px;flex:none}
+.quiz fieldset.ok{border-color:#30d158}.quiz fieldset.bad{border-color:#ff375f}
+.ex{margin:6px 0 2px;font-size:14px;color:var(--mut)}
+.quiz fieldset.ok .ex{color:#248a3d}.quiz fieldset.bad .ex{color:#d70015}
+.qa{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}
+.qr{font-size:15px;font-weight:500;color:var(--mut)}.qr.pass{color:#248a3d}
+.meta a{color:var(--ink);font-weight:500;margin-left:4px}
 .body h4{margin:18px 0 8px;font-size:14px;font-weight:600;color:var(--mut)}
 .meta{margin-top:18px;padding:14px 16px;border-radius:18px;background:var(--soft);font-size:15px}
 ul.cl{list-style:none;margin:0;padding:0}
@@ -194,10 +223,10 @@ ul.cl a{color:var(--ink);text-decoration:none}ul.cl a:hover{text-decoration:unde
 .res a,.res span{font-size:14px;padding:8px 14px;border-radius:999px;background:var(--soft);text-decoration:none;color:var(--ink);transition:background .25s}
 .res a:hover{background:var(--soft2)}
 textarea{width:100%;min-height:110px;resize:vertical;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--field);font-size:16px}
-@media(max-width:760px){.body{grid-template-columns:minmax(0,1fr)}.ph>summary{grid-template-columns:48px minmax(0,1fr) 28px;padding:16px}.ph .pc{display:none}.body{padding:4px 16px 20px}}
+@media(max-width:760px){.ph>summary{grid-template-columns:48px minmax(0,1fr) 28px;padding:16px}.ph .pc{display:none}.body{padding:4px 14px 20px}.stp{grid-template-columns:32px minmax(0,1fr);gap:12px}.sn{width:32px;height:32px}.stp::before{left:15px;top:36px}}
 </style>
 <section class="sec lt" id="fases"><div class="wrap">
-  <div class="sh rv"><div><h2>As 8 fases. <span>Uma de cada vez.</span></h2><p class="lead">Só avance quando bater a meta da fase. Durações consideram cerca de 10 horas de estudo por semana.</p></div><button class="btn" id="toggleAll" type="button">Abrir todas</button></div>
+  <div class="sh rv"><div><h2>As 8 fases. <span>Passo a passo.</span></h2><p class="lead">Cada fase tem 5 passos: assistir, fazer o curso, praticar, revisar e fazer a mini prova. Cerca de 10 horas de estudo por semana.</p></div><button class="btn" id="toggleAll" type="button">Abrir todas</button></div>
   <div id="phases"></div>
 </div></section>
 
@@ -311,7 +340,7 @@ textarea{width:100%;min-height:110px;resize:vertical;padding:14px;border-radius:
 .empty{padding:30px;color:var(--mut);text-align:center}
 </style>
 <section class="sec" id="videos"><div class="wrap">
-  <div class="sh rv"><div><h2>36 vídeos. <span>Na ordem certa.</span></h2><p class="lead">Os marcados EN são em inglês: ative a legenda automática em português.</p></div><span class="tag" id="vCount" style="font-size:15px;padding:8px 14px"></span></div>
+  <div class="sh rv"><div><h2>36 vídeos extras. <span>Em português.</span></h2><p class="lead">Todos em português, na ordem das fases. Os vídeos de cada assunto também estão dentro das fases.</p></div><span class="tag" id="vCount" style="font-size:15px;padding:8px 14px"></span></div>
   <div class="tools">
     <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="vSearch" type="search" placeholder="Buscar vídeo ou canal" aria-label="Buscar vídeo ou canal"></div>
     <div class="seg g scroll" id="vSeg"><span class="th" id="vTh"></span></div>
@@ -443,14 +472,94 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14px}
 <script>
 {
 const P=[
-{id:'f0',t:'Mentalidade e base de TI',d:'2 semanas',m:'VirtualBox instalado e primeira VM criada.',k:['Entender as áreas: red team, blue team, GRC, AppSec e forense','Ler o aviso de lei e ética e entender o art. 154-A','Instalar o VirtualBox','Criar a primeira VM Linux e tirar um snapshot','Criar um repositório no GitHub para as anotações'],r:[['Hackers do Bem (Nivelamento)','https://www.hackersdobem.org.br/bem-vindo']]},
-{id:'f1',t:'Redes',d:'2 meses',m:'Explicar o que acontece do clique até o site abrir.',k:['Modelo OSI e TCP/IP','Endereço IP, máscara e sub-redes','Portas TCP e UDP','NAT, ARP e roteamento','DNS e DHCP','HTTP, HTTPS e TLS','SSH e FTP','Capturar e ler tráfego no Wireshark'],r:[['Cisco Networking Basics','https://www.netacad.com/'],['Hackers do Bem','https://www.hackersdobem.org.br/bem-vindo']]},
-{id:'f2',t:'Linux e Windows',d:'1 a 2 meses',m:'OverTheWire Bandit até o nível 15.',k:['Navegar no terminal: cd, ls, find, grep','Permissões: chmod e chown','Usuários e grupos','Processos e serviços: ps e systemctl','Pipes e redirecionamento','Windows: usuários, grupos e registro','PowerShell básico','Conceito de Active Directory','OverTheWire Bandit até o nível 15'],r:[['OverTheWire Bandit','https://overthewire.org/wargames/bandit/'],['TryHackMe','https://tryhackme.com/']]},
-{id:'f3',t:'Fundamentos de segurança',d:'1 mês',m:'Cisco Introduction to Cybersecurity concluído, com badge.',k:['Tríade CIA: confidencialidade, integridade, disponibilidade','Tipos de ataque e de malware','Phishing e engenharia social','Criptografia simétrica e assimétrica','Hash e armazenamento de senhas','Autenticação e MFA','Firewall, VPN e IDS','Concluir Cisco Introduction to Cybersecurity'],r:[['Cisco Introduction to Cybersecurity','https://www.netacad.com/'],['Hackers do Bem (Básico)','https://www.hackersdobem.org.br/bem-vindo']]},
-{id:'f4',t:'Programação para segurança',d:'Contínuo',m:'Seu próprio scanner de portas em Python.',k:['Python: variáveis, funções e arquivos','Python: sockets e requests','Escrever um scanner de portas próprio','Escrever um script que lê e filtra logs','Bash: scripts de automação no Linux','Ler PHP e JavaScript o suficiente para achar falhas'],r:[['Você já tem C como base: Python vai rápido',null]]},
-{id:'f5',t:'Pentest (ataque)',d:'3 a 4 meses',m:'Trilha Jr Penetration Tester do TryHackMe ou Cisco Ethical Hacker.',k:['Montar o lab: Kali, Metasploitable e Juice Shop em rede isolada','Metodologia: escopo, reconhecimento, varredura, exploração, relatório','Reconhecimento e OSINT','Varredura com Nmap','Enumeração de serviços','OWASP Top 10','Burp Suite: proxy, repeater e intruder','SQL Injection e XSS nos labs da PortSwigger','Metasploit','Quebra de senha: Hydra e John','Escalada de privilégio no Linux','Escalada de privilégio no Windows','Escrever um relatório de pentest do seu lab','Concluir Jr Penetration Tester ou Cisco Ethical Hacker'],r:[['Cisco Ethical Hacker','https://www.netacad.com/courses/ethical-hacker?courseLang=en-US'],['PortSwigger Academy','https://portswigger.net/web-security'],['TryHackMe','https://tryhackme.com/']]},
-{id:'f6',t:'Defesa (blue team)',d:'2 meses',m:'Saber explicar a correção de cada falha que você explora.',k:['Ler e interpretar logs','SIEM no lab: Splunk ou Wazuh','Hardening de Linux e Windows','Backup e recuperação','Resposta a incidentes','MITRE ATT&CK','NIST CSF 2.0','Escrever a correção de cada falha que explorou'],r:[['Cisco Junior Cybersecurity Analyst','https://www.classcentral.com/course/cisco-networking-academy-junior-cybersecurity-analyst-534114']]},
-{id:'f7',t:'Negócio',d:'Ao final',m:'Primeiro serviço pago com autorização assinada.',k:['Modelo de contrato e NDA','Modelo de carta de autorização','Documento de escopo e regras de engajamento','Modelo de relatório executivo e técnico','Entender o básico da LGPD','Falar com um contador sobre CNPJ e CNAE','Montar a oferta de diagnóstico básico','Primeiro serviço pago com autorização assinada'],r:[['Veja a seção Empresa','#empresa']]}
+{id:'f0',t:'Mentalidade e base de TI',d:'2 semanas',m:'VirtualBox instalado, primeira VM criada e mini prova aprovada.',
+ k:['Entender as áreas: red team, blue team, GRC, AppSec e forense','Entender a lei: por que invadir sem autorização é crime','Instalar o VirtualBox','Criar a primeira VM Linux e tirar um snapshot','Criar um repositório no GitHub para as anotações'],
+ tv:[['_Ry-TdEFhOE','Principais carreiras em cibersegurança','Lehmariaa','21:55'],['x04m0LABSzw','Lei Carolina Dieckmann (12.737/2012) explicada','Candidato Aprovado','6:34'],['XOKpMvkZ3EQ','Como instalar o VirtualBox e criar uma máquina virtual','Tec Manual','9:01'],['PRp9A0cJo3I','Snapshot no VirtualBox: salvar o estado da VM','Vlog de TI','2:56'],['5BYm7UdCrX0','Criando o primeiro repositório no GitHub','Curso em Vídeo','34:22']],
+ c:['hdb'],cx:[],
+ pr:[['Criar conta gratuita no TryHackMe','https://tryhackme.com/'],['Criar uma VM com Ubuntu no VirtualBox e tirar um snapshot','https://www.virtualbox.org/']],
+ sb:['Por que pentest sem autorização por escrito é crime','O que faz cada área: red team, blue team e GRC','Criar, ligar e restaurar uma máquina virtual'],
+ q:[['Fazer um pentest num site sem autorização por escrito é:',['Permitido se não causar dano','Crime previsto no art. 154-A do Código Penal','Permitido em sites pequenos','Permitido para estudo'],1,'A Lei 12.737/2012 incluiu o art. 154-A: invadir dispositivo sem autorização é crime, mesmo sem dano.'],
+    ['O red team é responsável por:',['Simular ataques reais','Monitorar logs o dia todo','Escrever políticas internas','Fazer backup dos servidores'],0,'Red team ataca (com autorização) para mostrar falhas; o blue team defende.'],
+    ['GRC significa:',['Grupo de Resposta a Crises','Governança, Risco e Conformidade','Gerência de Redes e Computadores','Guia Rápido de Cibersegurança'],1,'GRC cuida de políticas, riscos e leis como a LGPD.'],
+    ['Um snapshot de máquina virtual serve para:',['Deixar a VM mais rápida','Salvar o estado da VM e voltar a ele depois','Conectar a VM à internet','Criar um novo usuário'],1,'Antes de testar algo arriscado, tire um snapshot: se quebrar, você restaura.'],
+    ['Onde você deve praticar ataques?',['No Wi-Fi do vizinho','No site da escola','No seu laboratório e em plataformas feitas para isso','Em qualquer site público'],2,'Só no que é seu ou em plataformas como TryHackMe, Hack The Box e PortSwigger.']]},
+{id:'f1',t:'Redes',d:'2 meses',m:'Explicar o que acontece do clique até o site abrir e passar na mini prova.',
+ k:['Modelo OSI e TCP/IP','Endereço IP, máscara e sub-redes','Portas TCP e UDP','NAT, ARP e roteamento','DNS e DHCP','HTTP, HTTPS e TLS','SSH e FTP','Capturar e ler tráfego no Wireshark'],
+ tv:[['c5vfwNBbl4g','OSI x TCP/IP: o que todo aluno de redes precisa saber','Professora Nattane','9:37'],['G-m-iP1Ql6k','Endereçamento IP: sub-redes, rede, host e broadcast','Hardware Redes Brasil','12:42'],['SMU92puJxdU','O que são portas TCP e UDP?','Simplificando TI','12:51'],['eOJqjORJ6rk','Conceitos de rede: switch, IP, gateway, NAT e mais','TI Ninja','12:14'],['00v6x0f0q6A','DHCP e DNS: teoria e prática','Descomplicando a TI','13:10'],['eOsGqXy2vmA','SSL e TLS explicados','Código Fonte TV','10:42'],['e4Yt-UlsJG4','SSH: o protocolo indispensável para servidores','Código Fonte TV','11:39'],['pp__V4Og1uQ','Wireshark na prática: analisando pacotes do zero','Fora da Caixa','20:25']],
+ c:['cnet'],cx:[],
+ pr:[['TryHackMe: trilha Pre Security, parte Network Fundamentals','https://tryhackme.com/'],['Capturar no Wireshark o acesso a um site e achar o DNS, o TCP e o HTTP','https://www.wireshark.org/']],
+ sb:['O caminho do clique até o site abrir: DNS, TCP, HTTP e TLS','Diferença entre TCP e UDP','Calcular rede, broadcast e hosts de um /24','O que roda nas portas 21, 22, 53, 80 e 443'],
+ q:[['Em que camada do modelo OSI o protocolo IP trabalha?',['Aplicação','Transporte','Rede','Enlace'],2,'IP é camada 3 (rede). TCP e UDP são camada 4 (transporte).'],
+    ['Qual é a porta padrão do HTTPS?',['80','443','22','53'],1,'HTTP usa 80, HTTPS 443, SSH 22 e DNS 53.'],
+    ['O DNS serve para:',['Dar IP automático aos dispositivos','Traduzir nomes como google.com em endereços IP','Criptografar o tráfego','Bloquear ataques'],1,'Quem dá IP automático é o DHCP.'],
+    ['Qual a diferença principal entre TCP e UDP?',['TCP é mais rápido e sem conexão','UDP garante a entrega dos pacotes','TCP estabelece conexão e garante a entrega; UDP não','Não há diferença'],2,'TCP faz o handshake e confirma a entrega; UDP só envia, por isso é usado em vídeo e jogos.'],
+    ['Quantos hosts utilizáveis existem na rede 192.168.1.0/24?',['256','255','254','24'],2,'São 256 endereços: menos o de rede (.0) e o de broadcast (.255), sobram 254.']]},
+{id:'f2',t:'Linux e Windows',d:'1 a 2 meses',m:'OverTheWire Bandit até o nível 15 e mini prova aprovada.',
+ k:['Navegar no terminal: cd, ls, find, grep','Permissões: chmod e chown','Usuários e grupos','Processos e serviços: ps e systemctl','Pipes e redirecionamento','Windows: usuários, grupos e registro','PowerShell básico','Conceito de Active Directory','OverTheWire Bandit até o nível 15'],
+ tv:[['JEhVB4VHsTI','Aprenda os comandos básicos do Linux','Diolinux','40:06'],['sq6pd18X63Q','Permissões no Linux: entenda o chmod','Diolinux','14:36'],['Xly1gMF46BI','Gerenciamento de usuários no Linux','Bóson Treinamentos','17:04'],['Un83s9H6RLM','Gerenciamento de serviços com systemctl','Bóson Treinamentos','21:06'],['enJ21TJ8rFQ','O que é pipe no Linux? Como combinar comandos','Mateus Muller','9:42'],['XjMrNaJ7fM0','Registro do Windows: criando e alterando chaves','TECHGOOD','2:57'],['xOdfGoJfr9Q','PowerShell: primeiros passos, aula 1','ProfessorRamos','29:09'],['VUZtqqeRfsA','O que é e para que serve o Active Directory','TI Ninja','25:29'],['5kHZtCTm_Vs','OverTheWire Bandit nível 0: introdução e login SSH','theshyhat','9:00']],
+ c:['hdb2'],cx:[],
+ pr:[['OverTheWire Bandit: níveis 0 a 15','https://overthewire.org/wargames/bandit/'],['TryHackMe: salas Linux Fundamentals 1, 2 e 3','https://tryhackme.com/']],
+ sb:['Navegar, buscar e editar arquivos só pelo terminal','Ler e mudar permissões (rwx, 755, 644)','Ver e parar processos e serviços','Para que servem o registro e o Active Directory no Windows'],
+ q:[['O comando chmod 755 dá ao dono do arquivo permissão de:',['Só leitura','Leitura e escrita','Leitura, escrita e execução','Nenhuma'],2,'7 = 4 (ler) + 2 (escrever) + 1 (executar). O grupo e os outros ficam com 5: ler e executar.'],
+    ['Qual comando procura um texto dentro de arquivos?',['grep','cd','ls','pwd'],0,'grep busca padrões de texto; find busca arquivos pelo nome.'],
+    ['O que o símbolo | (pipe) faz no terminal?',['Apaga um arquivo','Envia a saída de um comando para outro','Salva a saída em arquivo','Muda de pasta'],1,'Exemplo: cat log.txt | grep erro. Para salvar em arquivo se usa >.'],
+    ['Qual é o usuário com poder total no Linux?',['admin','root','system','guest'],1,'root pode tudo. Ganhar acesso de root é o objetivo da escalada de privilégio.'],
+    ['O Active Directory serve para:',['Editar fotos','Gerenciar de forma central usuários e computadores de uma rede Windows','Navegar na internet','Compactar arquivos'],1,'É alvo frequente em pentest corporativo.']]},
+{id:'f3',t:'Fundamentos de segurança',d:'1 mês',m:'Badge do Cisco Introduction to Cybersecurity e mini prova aprovada.',
+ k:['Tríade CIA: confidencialidade, integridade, disponibilidade','Tipos de ataque e de malware','Phishing e engenharia social','Criptografia simétrica e assimétrica','Hash e armazenamento de senhas','Autenticação e MFA','Firewall, VPN e IDS','Concluir Cisco Introduction to Cybersecurity'],
+ tv:[['7c-nON1sVes','Confidencialidade, integridade e disponibilidade','pessonizando','10:59'],['ASJ8QeWPd_o','Todos os vírus de computador explicados','DuarttHub','8:24'],['j5Qoi9PgrLY','O que é engenharia social? Phishing e outras técnicas','Mente Faminta','9:43'],['-2vFngNFT4E','Criptografia simétrica e assimétrica','Dicionário de Informática','7:23'],['hcUBjPo5-jk','O que é hash na segurança da informação?','Dicionário de Informática','7:05'],['iPo-5q6I6M4','Autenticação de dois e múltiplos fatores (2FA/MFA)','SegInfoBrasil','13:23'],['1oJkTuIsqTA','IDS e IPS','Dicionário de Informática','11:49'],['16bzsE34Sck','Cursos gratuitos da Cisco: cibersegurança e mais','DicasCursosGrátis','7:04']],
+ c:['cint','fort'],cx:[],
+ pr:[['picoCTF: desafios de Cryptography e General Skills','https://picoctf.org/'],['Ativar MFA no seu e-mail, GitHub e redes sociais',null]],
+ sb:['Explicar a tríade CIA com exemplos','Diferença entre vírus, worm, trojan e ransomware','Quando usar criptografia simétrica, assimétrica e hash','O que firewall, VPN e IDS fazem'],
+ q:[['Na tríade CIA, disponibilidade significa:',['Os dados não podem ser alterados','O sistema está acessível quando necessário','Só pessoas autorizadas leem os dados','Os dados são públicos'],1,'Confidencialidade = só quem pode lê; integridade = não foi alterado; disponibilidade = funciona quando precisa.'],
+    ['O ransomware:',['Mostra propagandas','Criptografa os arquivos e pede resgate','Só rouba senhas','Deixa o computador mais rápido'],1,'Backup offline é a principal defesa contra ransomware.'],
+    ['A criptografia assimétrica usa:',['Uma única chave secreta','Um par de chaves: pública e privada','Nenhuma chave','Só senhas'],1,'Exemplo: HTTPS usa assimétrica para trocar a chave e simétrica para o resto.'],
+    ['Um hash é:',['Uma criptografia que se desfaz com a chave','Uma função de mão única: não dá para voltar ao texto original','Um tipo de vírus','Um protocolo de rede'],1,'Senhas devem ser guardadas como hash com salt, nunca em texto puro.'],
+    ['MFA é:',['Usar duas senhas iguais','Exigir mais de um fator, como senha mais código no celular','Um antivírus','Um tipo de firewall'],1,'Mesmo se roubarem a senha, sem o segundo fator não entram.']]},
+{id:'f4',t:'Programação para segurança',d:'Contínuo',m:'Seu scanner de portas em Python no GitHub e mini prova aprovada.',
+ k:['Python: variáveis, funções e arquivos','Python: sockets e requests','Escrever um scanner de portas próprio','Escrever um script que lê e filtra logs','Bash: scripts de automação no Linux','Ler código o suficiente para achar falhas'],
+ tv:[['S9uPNppGsGo','Curso Python #01: seja um programador','Curso em Vídeo','29:07'],['aV4p6f2MuJc','O que é um socket de rede? Sockets com Python','Mateus Muller','20:28'],['6pdkVWOV63E','Criando um scanner de portas em Python','Kraken Academy','11:13'],['gY-XPJYQtvc','Python para análise de logs','Cyber Diário','7:05'],['d8FcTiZVwNI','O básico de shell script','Vagner Fonseca','1:43:00'],['jN8QGOxdhvM','SQL Injection: do ataque à prevenção no código','Código Fonte TV','16:27']],
+ c:[],cx:[['Curso de Python do Curso em Vídeo (grátis no YouTube, Mundo 1)','https://www.youtube.com/watch?v=S9uPNppGsGo']],
+ pr:[['Escrever um scanner de portas em Python e publicar no GitHub','https://github.com/'],['picoCTF: 5 desafios de General Skills usando scripts','https://picoctf.org/']],
+ sb:['Escrever um script Python que abre conexões de rede','Ler um arquivo de log e filtrar linhas suspeitas','Automatizar tarefas com Bash','Reconhecer entrada de usuário sem validação no código'],
+ q:[['Qual módulo do Python cria conexões de rede de baixo nível?',['socket','math','random','os'],0,'O socket abre conexões TCP/UDP; é a base de um scanner de portas.'],
+    ['No seu scanner, se a conexão numa porta é aceita, a porta está:',['Fechada','Aberta','Filtrada','Inexistente'],1,'Conexão aceita = porta aberta. Recusada = fechada. Sem resposta = provavelmente filtrada por firewall.'],
+    ['A biblioteca requests do Python serve para:',['Fazer requisições HTTP','Desenhar gráficos','Calcular hashes','Criar janelas'],0,'Útil para testar APIs e sites automaticamente (sempre com autorização).'],
+    ['A primeira linha de um script Bash costuma ser:',['import bash','#!/bin/bash','<?bash','// bash'],1,'O shebang diz ao sistema qual interpretador usar.'],
+    ['Por que ler código ajuda no pentest?',['Para copiar o site','Para achar falhas como entrada de usuário sem validação','Para deixar o site mais rápido','Não ajuda'],1,'SQL injection e XSS nascem de entrada não validada que vai direto para consulta ou página.']]},
+{id:'f5',t:'Pentest (ataque)',d:'3 a 4 meses',m:'Relatório do seu lab escrito, Cisco Ethical Hacker concluído e mini prova aprovada.',
+ k:['Montar o lab: Kali, Metasploitable e Juice Shop em rede isolada','Metodologia: escopo, reconhecimento, varredura, exploração, relatório','Reconhecimento e OSINT','Varredura com Nmap','Enumeração de serviços','OWASP Top 10','Burp Suite: proxy, repeater e intruder','SQL Injection e XSS nos labs da PortSwigger','Metasploit','Quebra de senha: Hydra e John','Escalada de privilégio no Linux','Escalada de privilégio no Windows','Escrever um relatório de pentest do seu lab','Resolver máquinas guiadas no TryHackMe'],
+ tv:[['c2V3vtmDJLA','Laboratório de pentest com Kali Linux e VirtualBox','Cassio Machado','19:26'],['NGmDfJs5xWc','A metodologia que todo pentester precisa saber','Cybersegurançanapratica','34:15'],['uuh5ActJxRA','OSINT: tudo que você precisa saber','HackStation','13:34'],['PXpWlKSG_Q0','Nmap: um guia para iniciantes','Kraken Academy','15:02'],['ErwNLfGFruc','Enumeração prática: FTP, SMB e SNMP','Kraken Academy','18:05'],['n8nI_IsH7rM','OWASP Top 10: as falhas mais críticas em aplicações web','HackStation','14:05'],['f9UhqD_cLUg','Burp Suite do básico ao avançado, aula 1','CHDevSec','6:01'],['0MxWYhHnCKE','SQL Injection em 9 minutos','Augusto Galego','9:04'],['_3HmjR4fSVY','Testando vulnerabilidades com Metasploit','Dfr3 Code','11:07'],['Y7aqEDFAJKs','Como suas senhas são hackeadas: Hydra e John','Solyd','10:52'],['DIsBdvFaiX0','Escalação de privilégios no Linux: binários SUID','Solyd','9:35'],['AhuOivMvf0M','Escalação de privilégios, pivoting e misconfiguration','Guia Anônima','12:47'],['IoTKK1Hw5Zk','Como escrever um relatório de segurança e pentest','Guia Anônima','20:04'],['rqEkvscv3hQ','Aprendendo pentest: Basic Pentesting no TryHackMe','Hacking na Web','13:07']],
+ c:['ceh','hdb3'],cx:[],
+ pr:[['Atacar o Metasploitable no seu laboratório (nunca fora dele)',null],['PortSwigger: labs Apprentice de SQL injection e XSS','https://portswigger.net/web-security'],['TryHackMe: sala Basic Pentesting','https://tryhackme.com/'],['Escrever o relatório do ataque ao seu lab',null]],
+ sb:['As fases de um pentest, do escopo ao relatório','Usar o Nmap para achar portas, serviços e versões','Explorar e explicar SQL injection e XSS','Escalar privilégio no Linux dentro do lab'],
+ q:[['Qual é a primeira fase de um pentest?',['Exploração','Relatório','Definição de escopo e reconhecimento','Escalada de privilégio'],2,'Sem escopo assinado não se começa. Depois vem o reconhecimento.'],
+    ['O que faz o comando nmap -sV?',['Apaga o alvo','Detecta as versões dos serviços nas portas abertas','Quebra senhas','Cria uma VPN'],1,'Saber a versão permite procurar vulnerabilidades conhecidas (CVEs).'],
+    ['SQL injection explora:',['Senhas fracas','Entrada do usuário inserida sem tratamento numa consulta SQL','Falha no Wi-Fi','Vírus no servidor'],1,'A correção é usar consultas parametrizadas (prepared statements).'],
+    ['O Burp Suite funciona principalmente como:',['Antivírus','Proxy que intercepta e altera requisições HTTP','Editor de texto','Firewall'],1,'Fica entre o navegador e o site, e você modifica as requisições.'],
+    ['Escalada de privilégio é:',['Subir arquivos para o servidor','Sair de um usuário comum e virar root ou administrador','Aumentar a velocidade da internet','Criar uma conta nova no site'],1,'Ex.: abusar de um binário SUID mal configurado no Linux.']]},
+{id:'f6',t:'Defesa (blue team)',d:'2 meses',m:'Wazuh rodando no lab, correções escritas e mini prova aprovada.',
+ k:['Ler e interpretar logs','SIEM no lab: Wazuh','Hardening de Linux e Windows','Backup e recuperação','Resposta a incidentes','MITRE ATT&CK','NIST CSF 2.0','Escrever a correção de cada falha que explorou'],
+ tv:[['iDUlQ9eNAJE','Decifrando logs do Windows','Cyber Diário','7:20'],['ZvfSGRnfYfo','Como instalar e configurar o Wazuh do zero','Daniel Donda','16:28'],['93sW8GmW8ug','Hardening, aula 1: o que é hardening?','Hackone / Lucas Palma','19:25'],['2O8eUuK-bfM','Plano de backup 3-2-1','FourServ','6:39'],['9boBUPsvkUk','Resposta a incidentes: o papel do CSIRT e do DFIR','Daniel Donda','26:27'],['TYlx5JSLC-s','O que é o MITRE ATT&CK? TTPs e a pirâmide da dor','Flávio Costa','14:16'],['i4_Tkda9Yhs','NIST CSF 2.0: entenda de vez','Guru De Risco','17:23'],['pn_afABtQa4','Gestão de vulnerabilidades: o que é e como aplicar','You IT Tecnologia','3:57']],
+ c:['cjca'],cx:[],
+ pr:[['Instalar o Wazuh no laboratório e monitorar uma VM','https://wazuh.com/'],['Achar no Visualizador de Eventos do Windows os seus logins (evento 4624)',null],['Aplicar hardening básico numa VM Linux: SSH, firewall e atualizações',null]],
+ sb:['O que é um SIEM e como ler um alerta','A regra de backup 3-2-1','As etapas da resposta a incidentes','Como usar o MITRE ATT&CK para entender um ataque'],
+ q:[['Um SIEM serve para:',['Centralizar e correlacionar logs para detectar ameaças','Fazer backup','Criar sites','Quebrar senhas'],0,'Wazuh, Splunk e Microsoft Sentinel são exemplos.'],
+    ['A regra de backup 3-2-1 diz:',['3 senhas, 2 usuários, 1 servidor','3 cópias, em 2 mídias diferentes, 1 fora do local','3 backups por dia','Backup a cada 3 meses'],1,'A cópia fora do local (ou offline) salva você de ransomware e incêndio.'],
+    ['O MITRE ATT&CK é:',['Um antivírus','Uma base de táticas e técnicas usadas por atacantes','Uma lei','Um curso pago'],1,'Ajuda a mapear o que o atacante fez e o que detectar.'],
+    ['Hardening é:',['Deixar o hardware mais resistente','Reduzir a superfície de ataque, desativando o desnecessário e configurando com segurança','Comprar um firewall caro','Formatar o servidor'],1,'Ex.: desativar login root por SSH e fechar portas sem uso.'],
+    ['Pelo NIST, qual é a primeira etapa da resposta a incidentes?',['Contenção','Erradicação','Preparação','Lições aprendidas'],2,'Preparação, detecção e análise, contenção/erradicação/recuperação, pós-incidente.']]},
+{id:'f7',t:'Negócio',d:'Ao final',m:'Modelos prontos e primeiro serviço feito com autorização assinada.',
+ k:['Modelo de contrato e NDA','Carta de autorização e limites do pentest','Documento de escopo e regras de engajamento','Modelo de relatório executivo e técnico','Entender o básico da LGPD','Falar com um contador sobre CNPJ e CNAE','Montar a oferta de diagnóstico básico','Primeiro serviço pago com autorização assinada'],
+ tv:[['EkAOLjjImUc','Contratos: o guia completo para programadores','O Novo Programador','21:56'],['DG9QhcIiuL4','Ethical hacking: NDA, escopo e limites do pentest','Marconny Gomide','14:03'],['f7Ym3I89QxI','Antes do pentest: escopo, alvos e limites legais','Cyber connect','3:39'],['Q_7dfGbdL3w','Como escrever um relatório de pentest do zero','Desec Security','2:21:35'],['oFRROvMVUWQ','O que é e pra que serve a LGPD?','TecMundo','8:17'],['CWCXua8tEDw','Abrir empresa de tecnologia: como abrir o CNPJ','eNort Contabilidade','7:36'],['Ww9kjImj5jk','Como começar a prestar serviços de segurança da informação','Blue Team Academy','49:57'],['KUDp_SCLBn0','Exemplos de serviços de segurança da informação','Blue Team Academy','6:55']],
+ c:[],cx:[['Releia a seção Empresa e monte seus modelos de documentos','#empresa']],
+ pr:[['Montar seus modelos: contrato, autorização, escopo e relatório',null],['Fazer um diagnóstico básico gratuito para um conhecido, com autorização escrita',null]],
+ sb:['Os documentos obrigatórios antes de qualquer teste','Diferença entre relatório executivo e técnico','O básico da LGPD para empresas','Como oferecer e cobrar um diagnóstico básico'],
+ q:[['Antes de qualquer teste ofensivo num cliente é obrigatório ter:',['Um Kali Linux atualizado','Autorização por escrito do responsável legal','Muitos seguidores','Um site próprio'],1,'Sem autorização assinada, o teste é crime, mesmo que o cliente tenha pedido de boca.'],
+    ['O escopo de um pentest define:',['O preço','O que pode ser testado, quando e como','O nome da empresa','A senha do Wi-Fi'],1,'IPs, domínios, horários e o que está fora do teste.'],
+    ['O relatório executivo é escrito para:',['Os programadores','Os gestores, em linguagem de negócio e risco','A polícia','O público'],1,'O relatório técnico traz os detalhes e passos para a equipe de TI.'],
+    ['A LGPD trata de:',['Impostos','Proteção de dados pessoais','Contratos de trabalho','Direitos autorais'],1,'Empresas precisam proteger dados de clientes; isso gera demanda por segurança.'],
+    ['NDA é:',['Um tipo de malware','Um acordo de confidencialidade','Um protocolo de rede','Uma certificação'],1,'Garante ao cliente que o que você viu durante o teste fica em sigilo.']]}
 ];
 const Y='https://www.youtube.com/watch?v=';
 const V=[
@@ -459,24 +568,24 @@ const V=[
 [3,'O que eu preciso saber para iniciar em cybersecurity?','Daniel Donda','14:59',0,'oyR4hCJhwMU'],
 [4,'Como começar em cybersecurity?','Daniel Donda','14:07',0,'1QYYgtadygI'],
 [5,'Conheça a profissão cibersegurança (documentário)','Hackone / Lucas Palma','15:27',0,'NBPOCB05o9E'],
-[6,"The hacker's roadmap",'NetworkChuck','',0,'5xWnmUEi1Qw',1],
-[7,'How I would learn cyber security if I could start over','UnixGuy','23:28',0,'4gr5m1xz0Ds',1],
+[6,'Comece sua carreira em cibersegurança com esses cursos','Douglas Lockshield','14:43',0,'iQLq_nScGu8'],
+[7,'Como é minha rotina na área de cibersegurança','Descomplicyber','12:12',0,'6vc8CkxuHe0'],
 [8,'Como começar no hacking (do jeito certo)','YuriRDev','7:28',0,'qg7nuuI0EM0'],
 [9,'Redes de computadores explicadas como você nunca viu','Professora Nattane','16:51',1,'q0S75nKpmcw'],
 [10,'Tudo sobre redes: IP, DNS, DHCP, roteamento','Cyber Security Br','9:26',1,'z2vnQcb8nGI'],
 [11,'Redes de computadores para leigos','lowwryzen','10:38',1,'9cF7jk4fiak'],
 [12,'Protocolos de rede: FTP, SFTP, SSH e TLS','Perícia Hacker','8:51',1,'-9LzV4ZfczM'],
-[13,'Complete networking for cybersecurity beginners','Ismail','59:17',1,'MdPbxXDtkVs',1],
+[13,'Curso completo de redes de computadores (4 horas)','AndreCisp','4:46:21',1,'ClcyLA_dciw'],
 [14,'30 comandos básicos do terminal Linux para ser hacker','Diolinux','33:46',2,'QZ2nyxzZXPY'],
 [15,'Por que hackers usam Kali Linux?','Diolinux','9:05',2,'ggVQNAcXok4'],
 [16,'Kali Linux passo a passo (Aulão 099)','Bruno Fraga','1:51:54',2,'0B6yXTJwLtI'],
 [17,'Masterclass de segurança da informação','Professora Nattane','41:23',3,'Gfh2bxe3hGU'],
 [18,'Curso de Segurança da Informação, Módulo 0','Curso em Vídeo','',3,'KvPtIl-Gz2E'],
-[19,'Harvard CS50 Intro to Cybersecurity, curso completo','freeCodeCamp','~8 h',3,'9HOpanT0GRs',1],
+[19,'Segurança da informação: resumo direto ao ponto','Professor Danilo Vilanova','29:06',3,'X2wgk02Bqt0'],
 [20,'O que é um SOC?','CyberSec Learning','7:45',3,'VXKeYSzvdhg'],
 [21,'Blue team vs red team','Sobrinho de TI','5:28',3,'U6QWU-ooYgw'],
 [22,'Lab de pentest com Kali e Metasploitable em rede isolada','Pyend','17:39',5,'3ru-P-bgpBY'],
-[23,'How to build a hacking lab','NetworkChuck','16:28',5,'mvsiuLzpx2E',1],
+[23,'Pentest na prática: 5 fases no OWASP Juice Shop','CHDevSec','25:40',5,'6nEnflzVQ80'],
 [24,'Criando um laboratório de pesquisa em cybersecurity','Daniel Donda','23:20',5,'DX5JJKV1pDQ'],
 [25,'Curso completo: Introdução ao Hacking e Pentest 3.0','Solyd','3:37:14',5,'MdRN7CRkEF4'],
 [26,'Como usar o Nmap como um hacker de verdade','Solyd','15:58',5,'UjM8NBs_NiY'],
@@ -489,7 +598,7 @@ const V=[
 [33,'Você aguentaria trabalhar no blue team?','Douglas Lockshield','31:15',6,'ejSN4YUt7oo'],
 [34,'Usando MITRE ATT&CK: tutorial completo','Gustavo Bessa','42:24',6,'1mf3De-UZkA'],
 [35,'NIST CSF 2.0: entenda de vez','Guru De Risco','17:23',6,'i4_Tkda9Yhs'],
-[36,'Processo de pentest passo a passo, visão de consultoria','InfoSec Pat','15:03',7,'h9h_lRmwGDc',1]
+[36,'Como consegui minha primeira vaga em cibersegurança (pentest)','Assef','11:07',7,'doqOZ6p2NkE']
 ];
 const C=[
 ['hdb','Hackers do Bem: Nivelamento','RNP / MCTI','Português','Certificado','Fases 0 e 1','Comece aqui. Em português e feito para quem está no zero: nivela informática, lógica e redes.','https://www.hackersdobem.org.br/bem-vindo'],
@@ -516,37 +625,48 @@ const FW=['Inscrever-se no Hackers do Bem','Criar conta na Cisco Networking Acad
 
 
 const KEY='trilhaCiber.v1';
-let st={k:{},v:{},c:{},w:{},n:{},l:{}};
+let st={k:{},v:{},c:{},w:{},n:{},l:{},p:{},q:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s)}catch(e){}
-st.l=st.l||{};
+st.l=st.l||{};st.p=st.p||{};st.q=st.q||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const vidsOf=i=>V.filter(v=>v[4]===i);
-const stat=i=>{const p=P[i],vs=vidsOf(i);const tot=p.k.length+vs.length;const done=p.k.filter((_,j)=>st.k[p.id+'-'+j]).length+vs.filter(v=>st.v[v[0]]).length;return{tot,done,pct:tot?Math.round(done*100/tot):0}};
+const PASS=4;
+const stat=i=>{const p=P[i];const tot=p.k.length+p.pr.length+1;const done=p.k.filter((_,j)=>st.k[p.id+'-'+j]).length+p.pr.filter((_,j)=>st.p[p.id+'-'+j]).length+((st.q[p.id]|0)>=PASS?1:0);return{tot,done,pct:Math.round(done*100/tot)}};
 const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const fm=m=>m>=60?(Math.floor(m/60)+' h'+(m%60?' '+(m%60):'')):(m+' min');
 const chev='<span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>';
 let tt;const toast=t=>{$('toastT').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2600)};
 
-$('phases').innerHTML=P.map((p,i)=>{const vs=vidsOf(i);
+const selC=(c,s)=>`<div class="sel"><select data-c="${c[0]}" aria-label="Status de ${esc(c[1])}">${S.map((o,i)=>`<option value="${i}"${i===s?' selected':''}>${o}</option>`).join('')}</select></div>`;
+const play='<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="currentColor" opacity=".12"/><path d="M14 11.5v11l9-5.5z" fill="currentColor"/></svg>';
+const vlk=v=>v?`<a class="vlk" href="${Y+v[0]}" target="_blank" rel="noopener">${play}<span><b>${esc(v[1])}</b><em>${esc(v[2])} · ${esc(v[3])}</em></span></a>`:'';
+const lnk=(t,u)=>u?`<a href="${u}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(t)}</a>`:esc(t);
+$('phases').innerHTML=P.map((p,i)=>{
+  const cs=p.c.map(id=>C.find(c=>c[0]===id)).filter(Boolean);
   return `<details class="ph g rv" id="ph-${p.id}"><summary>
     <span class="num">${i}</span>
     <span><span class="ttl">${esc(p.t)}</span><br><span class="sub">Fase ${i} · ${esc(p.d)}</span></span>
     <span class="pc"><span data-pc="${i}">0%</span><span class="bar" data-pb="${i}"><i></i></span></span>${chev}</summary>
     <div class="body">
-      <div>
-        <h4>O que estudar</h4>
-        <ul class="cl">${p.k.map((k,j)=>{const id=p.id+'-'+j;return `<li data-li="k:${id}"><input class="ck" type="checkbox" id="k-${id}" data-k="${id}"><label for="k-${id}">${esc(k)}</label></li>`}).join('')}</ul>
-        <div class="meta"><strong>Meta para avançar.</strong> ${esc(p.m)}</div>
-      </div>
-      <div>
-        ${vs.length?`<h4>Vídeos desta fase</h4><ul class="cl">${vs.map(v=>`<li data-li="v:${v[0]}"><input class="ck" type="checkbox" id="pv-${v[0]}" data-v="${v[0]}" aria-label="Assistido: ${esc(v[1])}"><label for="pv-${v[0]}"><a href="${Y+v[5]}" target="_blank" rel="noopener">${v[0]}. ${esc(v[1])}</a><span class="vm">${esc(v[2])}${v[3]?' · '+v[3]:''}${v[6]?' · EN':''}</span></label></li>`).join('')}</ul>`:''}
-        <h4>Onde estudar</h4>
-        <div class="res">${p.r.map(r=>r[1]?`<a href="${r[1]}"${r[1][0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(r[0])}</a>`:`<span>${esc(r[0])}</span>`).join('')}</div>
-        <h4>Minhas anotações</h4>
-        <textarea data-n="${p.id}" aria-label="Anotações da fase ${i}" placeholder="Comandos, dúvidas, links úteis..."></textarea>
-      </div>
+      <ol class="steps">
+        <li class="stp"><span class="sn">1</span><div class="sc"><h4>Assista e estude</h4><p class="hint">Um vídeo em português para cada assunto. Marque quando entender.</p>
+          <ul class="cl tl">${p.k.map((k,j)=>{const id=p.id+'-'+j;return `<li data-li="k:${id}"><input class="ck" type="checkbox" id="k-${id}" data-k="${id}"><div class="tx"><label for="k-${id}">${esc(k)}</label>${vlk(p.tv[j])}</div></li>`}).join('')}</ul></div></li>
+        <li class="stp"><span class="sn">2</span><div class="sc"><h4>Faça o curso</h4><p class="hint">${cs.length?'Gratuito e com certificado. Marque o status aqui.':'Esta fase não tem curso com certificado.'}</p>
+          ${cs.map(c=>`<div class="pcrs"><div><b>${lnk(c[1],c[7])}</b><span>${esc(c[2])} · ${esc(c[3])} · ${esc(c[4])}</span></div>${selC(c,st.c[c[0]]|0)}</div>`).join('')}
+          ${p.cx.map(x=>`<div class="pcrs"><div><b>${lnk(x[0],x[1])}</b></div></div>`).join('')}</div></li>
+        <li class="stp"><span class="sn">3</span><div class="sc"><h4>Pratique</h4><p class="hint">Só em plataformas feitas para isso ou no seu laboratório.</p>
+          <ul class="cl">${p.pr.map((x,j)=>{const id=p.id+'-'+j;return `<li data-li="p:${id}"><input class="ck" type="checkbox" id="p-${id}" data-p="${id}"><label for="p-${id}">${lnk(x[0],x[1])}</label></li>`}).join('')}</ul></div></li>
+        <li class="stp"><span class="sn">4</span><div class="sc"><h4>Você tem que saber</h4><p class="hint">Antes da prova, tente explicar cada item em voz alta.</p>
+          <ul class="sb">${p.sb.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div></li>
+        <li class="stp"><span class="sn">5</span><div class="sc"><h4>Mini prova</h4><p class="hint">Acerte ${PASS} de 5 para concluir a fase. Pode refazer quantas vezes quiser.</p>
+          <form class="quiz" data-qz="${i}">${p.q.map((q,j)=>`<fieldset><legend>${j+1}. ${esc(q[0])}</legend>${q[1].map((o,k)=>`<label class="op"><input type="radio" name="${p.id}-q${j}" value="${k}"><span>${esc(o)}</span></label>`).join('')}<p class="ex" hidden></p></fieldset>`).join('')}
+          <div class="qa"><button class="btn pri" type="submit">Corrigir prova</button><span class="qr" data-qr="${i}"></span></div></form></div></li>
+      </ol>
+      <div class="meta"><strong>Meta para avançar.</strong> ${esc(p.m)} <a href="#videos" data-vf="${i}">Ver mais vídeos desta fase</a></div>
+      <h4>Minhas anotações</h4>
+      <textarea data-n="${p.id}" aria-label="Anotações da fase ${i}" placeholder="Comandos, dúvidas, links úteis..."></textarea>
     </div></details>`}).join('');
 
 $('track').innerHTML=P.map((p,i)=>`<button class="st g" type="button" data-go="${i}"><span class="n">${i}</span><b>${esc(p.t)}</b><span class="d">${esc(p.d)}</span><span class="bar" data-tb="${i}"><i style="width:0"></i></span></button>`).join('');
@@ -562,7 +682,6 @@ const drawV=()=>{
   $('vCount').textContent=V.filter(v=>st.v[v[0]]).length+' de '+V.length+' assistidos';
 };
 
-const selC=(c,s)=>`<div class="sel"><select data-c="${c[0]}" aria-label="Status de ${esc(c[1])}">${S.map((o,i)=>`<option value="${i}"${i===s?' selected':''}>${o}</option>`).join('')}</select></div>`;
 const nextC=()=>C.findIndex(c=>(st.c[c[0]]|0)<3);
 const drawC=()=>{const nx=nextC();
   $('cList').innerHTML=C.map((c,i)=>{const s=st.c[c[0]]|0;return `<div class="cs g rv st${s}${i===nx?' here':''}"><span class="n">${i+1}</span><div><span class="who">${esc(c[2])}</span><h3>${c[7]?`<a href="${c[7]}" target="_blank" rel="noopener">${esc(c[1])}</a>`:esc(c[1])}${i===nx?'<span class="now-b">Agora</span>':''}</h3><div class="kv"><span class="tag">${c[3]}</span><span class="tag">${c[4]}</span><span class="tag">${c[5]}</span></div><p>${c[6]}</p></div>${selC(c,s)}</div>`}).join('');
@@ -595,10 +714,14 @@ const drawL=()=>{const L=st.l,now=new Date(),td=ds(now);
 const addMin=m=>{m=Math.round(+m);if(!(m>0&&m<=600))return;const k=ds(new Date());st.l[k]=(st.l[k]||0)+m;lastAdd=[k,m];save();drawL();toast(fm(m)+' registrados. Hoje: '+fm(st.l[k]))};
 
 let prevPct=null;
+const syncC=()=>document.querySelectorAll('select[data-c]').forEach(s=>{s.value=String(st.c[s.dataset.c]|0)});
 const refresh=()=>{
   document.querySelectorAll('[data-k]').forEach(e=>{e.checked=!!st.k[e.dataset.k]});
   document.querySelectorAll('[data-v]').forEach(e=>{e.checked=!!st.v[e.dataset.v]});
   document.querySelectorAll('[data-w]').forEach(e=>{e.checked=!!st.w[e.dataset.w]});
+  document.querySelectorAll('[data-p]').forEach(e=>{e.checked=!!st.p[e.dataset.p]});
+  document.querySelectorAll('[data-qr]').forEach(e=>{const id=P[+e.dataset.qr].id;const n=st.q[id];e.textContent=n==null?'':('Melhor nota: '+n+'/5'+(n>=PASS?' · aprovado':' · precisa de '+PASS));e.classList.toggle('pass',n>=PASS)});
+  syncC();
   document.querySelectorAll('[data-li]').forEach(li=>{const[t,id]=li.dataset.li.split(':');li.classList.toggle('done',!!st[t][id])});
   let T=0,D=0,cur=-1,KT=0,KD=0;const pcts=[];
   P.forEach((p,i)=>{const s=stat(i);pcts.push(s.pct);T+=s.tot;D+=s.done;KT+=p.k.length;KD+=p.k.filter((_,j)=>st.k[p.id+'-'+j]).length;if(cur<0&&s.pct<100)cur=i;
@@ -625,14 +748,18 @@ const openPh=i=>{const d=$('ph-'+P[i].id);d.open=true;setTimeout(()=>d.scrollInt
 
 document.addEventListener('change',e=>{
   const t=e.target,d=t.dataset;
-  if(d.k){st.k[d.k]=t.checked}else if(d.v){st.v[d.v]=t.checked}else if(d.w){st.w[d.w]=t.checked}
-  else if(d.c){const was=st.c[d.c]|0;st.c[d.c]=+t.value;save();drawC();if(+t.value===3&&was!==3)toast('Curso concluído. Mais um certificado!');return}else return;
+  if(d.k){st.k[d.k]=t.checked}else if(d.p){st.p[d.p]=t.checked}else if(d.v){st.v[d.v]=t.checked}else if(d.w){st.w[d.w]=t.checked}
+  else if(d.c){const was=st.c[d.c]|0;st.c[d.c]=+t.value;save();drawC();syncC();if(+t.value===3&&was!==3)toast('Curso concluído. Mais um certificado!');return}else return;
   save();refresh();
 });
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-qz]');if(!f)return;e.preventDefault();const i=+f.dataset.qz,p=P[i];let s=0;const fs=f.querySelectorAll('fieldset');
+  p.q.forEach((q,j)=>{const r=f.querySelector(`input[name="${p.id}-q${j}"]:checked`);const ok=!!r&&+r.value===q[2];if(ok)s++;fs[j].classList.toggle('ok',ok);fs[j].classList.toggle('bad',!ok);const ex=fs[j].querySelector('.ex');ex.hidden=false;ex.textContent=(ok?'Certo. ':'Resposta certa: '+q[1][q[2]]+'. ')+q[3]});
+  st.q[p.id]=Math.max(st.q[p.id]|0,s);save();refresh();toast(s>=PASS?`Fase ${i}: ${s}/5. Aprovado!`:`Fase ${i}: ${s}/5. Revise os vídeos e tente de novo.`)});
 document.addEventListener('input',e=>{const d=e.target.dataset;if(d.n){st.n[d.n]=e.target.value;save()}});
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){openPh(+g.dataset.go);return}
   const f=e.target.closest('[data-f]');if(f){vf=+f.dataset.f;$('vSeg').querySelectorAll('button').forEach(c=>c.classList.toggle('on',c===f));moveTh();drawV();return}
+  const vfl=e.target.closest('[data-vf]');if(vfl){const b=$('vSeg').querySelector(`[data-f="${vfl.dataset.vf}"]`);if(b)b.click()}
   const ng=e.target.closest('#nowGo');if(ng&&ng.dataset.open!=null){e.preventDefault();openPh(+ng.dataset.open)}
 });
 document.addEventListener('pointermove',e=>{const g=e.target.closest&&e.target.closest('.g');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--x',(e.clientX-r.left)+'px');g.style.setProperty('--y',(e.clientY-r.top)+'px')},{passive:true});
@@ -651,10 +778,10 @@ navLinks.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s
 const segRo=new ResizeObserver(moveTh);segRo.observe($('vSeg'));
 
 const msg=t=>{$('ioMsg').textContent=t};
-const blank=()=>({k:{},v:{},c:{},w:{},n:{},l:{}});
+const blank=()=>({k:{},v:{},c:{},w:{},n:{},l:{},p:{},q:{}});
 const reloadAll=()=>{document.querySelectorAll('[data-n]').forEach(t=>{t.value=st.n[t.dataset.n]||''});drawC();drawL();refresh()};
 $('ioCopy').addEventListener('click',async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(st))));$('ioText').value=code;try{await navigator.clipboard.writeText(code);msg('Código copiado. Guarde em um lugar seguro.')}catch(e){$('ioText').select();msg('Código no campo acima: selecione e copie.')}});
-$('ioLoad').addEventListener('click',()=>{try{const s=JSON.parse(decodeURIComponent(escape(atob($('ioText').value.trim()))));if(!s||typeof s!=='object')throw 0;st=Object.assign(blank(),s);st.l=st.l||{};save();prevPct=null;reloadAll();msg('Progresso restaurado.')}catch(e){msg('Código inválido. Confira se copiou inteiro.')}});
+$('ioLoad').addEventListener('click',()=>{try{const s=JSON.parse(decodeURIComponent(escape(atob($('ioText').value.trim()))));if(!s||typeof s!=='object')throw 0;st=Object.assign(blank(),s);st.l=st.l||{};st.p=st.p||{};st.q=st.q||{};save();prevPct=null;reloadAll();msg('Progresso restaurado.')}catch(e){msg('Código inválido. Confira se copiou inteiro.')}});
 let armed=0;
 $('ioReset').addEventListener('click',()=>{if(!armed){armed=1;$('ioReset').textContent='Toque de novo para confirmar';setTimeout(()=>{armed=0;$('ioReset').textContent='Zerar tudo'},4000);return}armed=0;$('ioReset').textContent='Zerar tudo';st=blank();lastAdd=null;save();prevPct=null;reloadAll();msg('Progresso zerado.')});
 
