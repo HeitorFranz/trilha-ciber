@@ -443,6 +443,26 @@ textarea{width:100%;min-height:110px;resize:vertical;padding:14px;border-radius:
 .io .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .msg{font-size:14px;color:var(--ink);min-height:20px;margin-top:10px}
 footer{padding:40px 0 60px;color:var(--mut);font-size:14px}
+.pl{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px}
+.pl[hidden]{display:none}
+.plb{position:absolute;inset:0;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);animation:fi .3s}
+.plp{position:relative;width:min(1000px,100%);max-height:calc(100dvh - 32px);overflow:auto;border-radius:28px;padding:14px;background:rgba(28,28,30,.92)!important;color:var(--ink);animation:pu .5s var(--ease)}
+@keyframes fi{from{opacity:0}}@keyframes pu{from{opacity:0;transform:translateY(40px) scale(.96)}}
+.plh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:4px 6px 12px}
+.plh b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.25}.plh span{font-size:14px;color:var(--mut)}
+.x{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft2);color:var(--ink);font-size:24px;line-height:1;flex:none}
+.plv{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}
+.plv iframe,.plv>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.plE{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;margin:0;color:var(--mut)}
+.plf{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 6px 4px}
+.plf .bar{flex:1 1 180px;height:6px}
+#plS{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums;min-width:96px}
+.plN{margin:6px 6px 2px;font-size:13px;color:var(--mut)}
+.vt{min-width:0;flex:1}
+.vp{display:block;height:3px;border-radius:2px;background:var(--soft2);margin-top:7px;overflow:hidden}.vp i{display:block;height:100%;width:0;background:var(--acc);transition:width .6s var(--ease)}
+.vs{color:var(--ink);font-weight:500}
+a.seen b{text-decoration:line-through;text-decoration-color:var(--dim)}
+.vc a .vp{margin-top:6px;margin-bottom:2px}
 .toast{background:rgba(22,22,23,.85)!important;position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:30;padding:14px 22px;border-radius:999px;font-weight:500;font-size:15px;display:flex;align-items:center;gap:10px;transition:transform .6s var(--ease);max-width:calc(100% - 32px)}
 .toast.on{transform:translate(-50%,0)}
 .toast i{width:10px;height:10px;border-radius:50%;background:var(--rC);flex:none;box-shadow:0 0 12px var(--rC)}
@@ -467,6 +487,14 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14px}
 </div></section>
 
 <footer class="lt"><div class="wrap">Trilha montada em dezembro de 2026. Vagas e status de cursos mudam: confira sempre no site oficial antes de se inscrever.</div></footer>
+<div class="pl dk" id="pl" hidden><div class="plb" data-close></div>
+  <div class="plp g dk" role="dialog" aria-modal="true" aria-labelledby="plT">
+    <div class="plh"><div><b id="plT"></b><span id="plC"></span></div><button class="x" id="plX" type="button" data-close aria-label="Fechar">×</button></div>
+    <div class="plv" id="plV"></div>
+    <div class="plf"><span class="bar" id="plBar"><i style="width:0"></i></span><span id="plS">0:00</span>
+      <button class="btn" id="plDone" type="button">Marcar como concluído</button><a class="btn" id="plOut" href="#" target="_blank" rel="noopener">Abrir no YouTube</a></div>
+    <p class="plN">Seu progresso é salvo enquanto você assiste. Ao terminar, o assunto é marcado sozinho.</p>
+  </div></div>
 <div class="toast g dk" id="toast" role="status" aria-live="polite"><i></i><span id="toastT"></span></div>
 
 <script>
@@ -625,15 +653,16 @@ const FW=['Inscrever-se no Hackers do Bem','Criar conta na Cisco Networking Acad
 
 
 const KEY='trilhaCiber.v1';
-let st={k:{},v:{},c:{},w:{},n:{},l:{},p:{},q:{}};
+let st={k:{},v:{},c:{},w:{},n:{},l:{},p:{},q:{},t:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s)}catch(e){}
-st.l=st.l||{};st.p=st.p||{};st.q=st.q||{};
+st.l=st.l||{};st.p=st.p||{};st.q=st.q||{};st.t=st.t||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const vidsOf=i=>V.filter(v=>v[4]===i);
 const PASS=4;
-const stat=i=>{const p=P[i];const tot=p.k.length+p.pr.length+1;const done=p.k.filter((_,j)=>st.k[p.id+'-'+j]).length+p.pr.filter((_,j)=>st.p[p.id+'-'+j]).length+((st.q[p.id]|0)>=PASS?1:0);return{tot,done,pct:Math.round(done*100/tot)}};
+const frac=id=>{const t=st.t[id];return t&&t[1]?Math.min(t[0]/t[1],.95):0};
+const stat=i=>{const p=P[i];const tot=p.k.length+p.pr.length+1;let part=0;const done=p.k.filter((_,j)=>{const ok=!!st.k[p.id+'-'+j];if(!ok&&p.tv[j])part+=frac(p.tv[j][0]);return ok}).length+p.pr.filter((_,j)=>st.p[p.id+'-'+j]).length+((st.q[p.id]|0)>=PASS?1:0);return{tot,done,pct:Math.min(100,Math.round((done+part)*100/tot))}};
 const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const fm=m=>m>=60?(Math.floor(m/60)+' h'+(m%60?' '+(m%60):'')):(m+' min');
 const chev='<span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>';
@@ -641,7 +670,7 @@ let tt;const toast=t=>{$('toastT').textContent=t;$('toast').classList.add('on');
 
 const selC=(c,s)=>`<div class="sel"><select data-c="${c[0]}" aria-label="Status de ${esc(c[1])}">${S.map((o,i)=>`<option value="${i}"${i===s?' selected':''}>${o}</option>`).join('')}</select></div>`;
 const play='<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="currentColor" opacity=".12"/><path d="M14 11.5v11l9-5.5z" fill="currentColor"/></svg>';
-const vlk=v=>v?`<a class="vlk" href="${Y+v[0]}" target="_blank" rel="noopener">${play}<span><b>${esc(v[1])}</b><em>${esc(v[2])} · ${esc(v[3])}</em></span></a>`:'';
+const vlk=v=>v?`<a class="vlk" data-yt="${v[0]}" data-tt="${esc(v[1])}" data-ch="${esc(v[2])}" href="${Y+v[0]}" target="_blank" rel="noopener">${play}<span class="vt"><b>${esc(v[1])}</b><em>${esc(v[2])} · ${esc(v[3])}<span class="vs"></span></em><i class="vp"><i></i></i></span></a>`:'';
 const lnk=(t,u)=>u?`<a href="${u}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(t)}</a>`:esc(t);
 $('phases').innerHTML=P.map((p,i)=>{
   const cs=p.c.map(id=>C.find(c=>c[0]===id)).filter(Boolean);
@@ -651,7 +680,7 @@ $('phases').innerHTML=P.map((p,i)=>{
     <span class="pc"><span data-pc="${i}">0%</span><span class="bar" data-pb="${i}"><i></i></span></span>${chev}</summary>
     <div class="body">
       <ol class="steps">
-        <li class="stp"><span class="sn">1</span><div class="sc"><h4>Assista e estude</h4><p class="hint">Um vídeo em português para cada assunto. Marque quando entender.</p>
+        <li class="stp"><span class="sn">1</span><div class="sc"><h4>Assista e estude</h4><p class="hint">Clique no vídeo para assistir aqui. O site salva onde você parou e marca o assunto quando o vídeo termina.</p>
           <ul class="cl tl">${p.k.map((k,j)=>{const id=p.id+'-'+j;return `<li data-li="k:${id}"><input class="ck" type="checkbox" id="k-${id}" data-k="${id}"><div class="tx"><label for="k-${id}">${esc(k)}</label>${vlk(p.tv[j])}</div></li>`}).join('')}</ul></div></li>
         <li class="stp"><span class="sn">2</span><div class="sc"><h4>Faça o curso</h4><p class="hint">${cs.length?'Gratuito e com certificado. Marque o status aqui.':'Esta fase não tem curso com certificado.'}</p>
           ${cs.map(c=>`<div class="pcrs"><div><b>${lnk(c[1],c[7])}</b><span>${esc(c[2])} · ${esc(c[3])} · ${esc(c[4])}</span></div>${selC(c,st.c[c[0]]|0)}</div>`).join('')}
@@ -678,7 +707,7 @@ const moveTh=()=>{const b=$('vSeg').querySelector('button.on');if(!b)return;$('v
 const drawV=()=>{
   const q=$('vSearch').value.trim().toLowerCase();
   const list=V.filter(v=>(vf<0||v[4]===vf)&&(!q||(v[1]+' '+v[2]).toLowerCase().includes(q)));
-  $('vList').innerHTML=list.length?list.map(v=>`<div class="vc${st.v[v[0]]?' done':''}"><input class="ck" type="checkbox" data-v="${v[0]}" ${st.v[v[0]]?'checked':''} aria-label="Assistido: ${esc(v[1])}"><div><span class="n">${v[0]} · Fase ${v[4]}</span><a href="${Y+v[5]}" target="_blank" rel="noopener">${esc(v[1])}</a><span class="m"><span>${esc(v[2])}</span>${v[3]?`<span>${v[3]}</span>`:''}${v[6]?'<span class="en">EN</span>':''}</span></div></div>`).join(''):(vf===4?'<div class="empty">A fase 4 é prática de programação: sem vídeos indicados.</div>':'<div class="empty">Nenhum vídeo encontrado.</div>');
+  $('vList').innerHTML=list.length?list.map(v=>`<div class="vc${st.v[v[0]]?' done':''}"><input class="ck" type="checkbox" data-v="${v[0]}" ${st.v[v[0]]?'checked':''} aria-label="Assistido: ${esc(v[1])}"><div><span class="n">${v[0]} · Fase ${v[4]}</span><a data-yt="${v[5]}" data-tt="${esc(v[1])}" data-ch="${esc(v[2])}" href="${Y+v[5]}" target="_blank" rel="noopener">${esc(v[1])}<span class="vs"></span><i class="vp"><i></i></i></a><span class="m"><span>${esc(v[2])}</span>${v[3]?`<span>${v[3]}</span>`:''}</span></div></div>`).join(''):(vf===4?'<div class="empty">A fase 4 é prática de programação: sem vídeos indicados.</div>':'<div class="empty">Nenhum vídeo encontrado.</div>');
   $('vCount').textContent=V.filter(v=>st.v[v[0]]).length+' de '+V.length+' assistidos';
 };
 
@@ -714,6 +743,22 @@ const drawL=()=>{const L=st.l,now=new Date(),td=ds(now);
 const addMin=m=>{m=Math.round(+m);if(!(m>0&&m<=600))return;const k=ds(new Date());st.l[k]=(st.l[k]||0)+m;lastAdd=[k,m];save();drawL();toast(fm(m)+' registrados. Hoje: '+fm(st.l[k]))};
 
 let prevPct=null;
+const VK={};P.forEach(p=>p.tv.forEach((v,j)=>{(VK[v[0]]=VK[v[0]]||[]).push(['k',p.id+'-'+j])}));V.forEach(v=>{(VK[v[5]]=VK[v[5]]||[]).push(['v',String(v[0])])});
+const isDone=id=>(VK[id]||[]).some(([t,k])=>st[t][k]);
+const fmtT=s=>{s=Math.max(0,Math.round(s));const hh=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=String(s%60).padStart(2,'0');return hh?hh+':'+String(mm).padStart(2,'0')+':'+ss:mm+':'+ss};
+const paintV=()=>document.querySelectorAll('a[data-yt]').forEach(a=>{const id=a.dataset.yt,t=st.t[id],dn=isDone(id);const f=dn?1:(t&&t[1]?Math.min(t[0]/t[1],1):0);const b=a.querySelector('.vp i');if(b)b.style.width=(f*100)+'%';a.classList.toggle('seen',dn);const s=a.querySelector('.vs');if(s)s.textContent=dn?' · assistido':(t&&t[0]>5?' · parou em '+fmtT(t[0]):'')});
+let yt=null,cur=null,tick=null,apiP=null;
+const loadAPI=()=>apiP||(apiP=new Promise((res,rej)=>{if(window.YT&&window.YT.Player)return res();window.onYouTubeIframeAPIReady=res;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>rej(new Error('api'));document.head.appendChild(s);setTimeout(()=>rej(new Error('timeout')),9000)}).catch(e=>{apiP=null;throw e}));
+const markDone=id=>{let ch=false;(VK[id]||[]).forEach(([t,k])=>{if(!st[t][k]){st[t][k]=true;ch=true}});if(ch){save();refresh();toast('Vídeo concluído e marcado no seu progresso')}};
+const plBar=()=>{if(!cur)return;const t=st.t[cur.id];const f=t&&t[1]?t[0]/t[1]:0;$('plBar').firstChild.style.width=(Math.min(f,1)*100)+'%';$('plS').textContent=t?fmtT(t[0])+' / '+fmtT(t[1]):'0:00'};
+const saveT=end=>{if(!yt||!cur||typeof yt.getCurrentTime!=='function')return;const c=yt.getCurrentTime()||0,d=yt.getDuration()||0;if(d)st.t[cur.id]=[Math.round(c),Math.round(d)];save();plBar();paintV();if(end||(d&&c/d>=.95))markDone(cur.id)};
+const openPlayer=a=>{const id=a.dataset.yt;cur={id};$('plT').textContent=a.dataset.tt||'';$('plC').textContent=a.dataset.ch||'';
+  const t=st.t[id];const start=t&&t[1]&&t[0]/t[1]<.95?Math.max(0,t[0]-3):0;$('plOut').href=Y+id+(start?'&t='+Math.floor(start)+'s':'');
+  $('plV').innerHTML='<div id="plY"></div>';$('pl').hidden=false;document.documentElement.style.overflow='hidden';plBar();$('plX').focus();
+  loadAPI().then(()=>{if(!cur||cur.id!==id)return;yt=new YT.Player('plY',{videoId:id,playerVars:{start:Math.floor(start),rel:0,playsinline:1,autoplay:1},events:{onReady:e=>{try{e.target.playVideo()}catch(_){}},
+    onStateChange:e=>{if(e.data===1){clearInterval(tick);tick=setInterval(()=>saveT(),2000)}else{clearInterval(tick);if(e.data===2)saveT();if(e.data===0)saveT(true)}}}})})
+  .catch(()=>{$('plV').innerHTML='<p class="plE">Não deu para carregar o player aqui. Use o botão Abrir no YouTube.</p>'})};
+const closePlayer=()=>{if($('pl').hidden)return;saveT();clearInterval(tick);try{yt&&yt.destroy()}catch(_){}yt=null;cur=null;$('pl').hidden=true;document.documentElement.style.overflow='';refresh()};
 const syncC=()=>document.querySelectorAll('select[data-c]').forEach(s=>{s.value=String(st.c[s.dataset.c]|0)});
 const refresh=()=>{
   document.querySelectorAll('[data-k]').forEach(e=>{e.checked=!!st.k[e.dataset.k]});
@@ -741,6 +786,7 @@ const refresh=()=>{
   else{const s=stat(cur);$('nowName').textContent='Fase '+cur+' · '+P[cur].t;$('nowBar').firstChild.style.width=s.pct+'%';$('nowGo').href='#ph-'+P[cur].id;$('nowGo').dataset.open=cur;$('nowGo').textContent='Continuar estudando'}
   $('rows').innerHTML=P.map((p,i)=>{const s=stat(i);return `<div class="row"><span>${i}. ${esc(p.t)}</span><span class="bar${s.pct===100?' full':''}"><i style="width:${s.pct}%"></i></span><b>${s.pct}%</b></div>`}).join('');
   drawV();
+  paintV();
 };
 
 document.querySelectorAll('[data-n]').forEach(t=>{t.value=st.n[t.dataset.n]||''});
@@ -757,13 +803,18 @@ document.addEventListener('submit',e=>{const f=e.target.closest('[data-qz]');if(
   st.q[p.id]=Math.max(st.q[p.id]|0,s);save();refresh();toast(s>=PASS?`Fase ${i}: ${s}/5. Aprovado!`:`Fase ${i}: ${s}/5. Revise os vídeos e tente de novo.`)});
 document.addEventListener('input',e=>{const d=e.target.dataset;if(d.n){st.n[d.n]=e.target.value;save()}});
 document.addEventListener('click',e=>{
+  const ya=e.target.closest('a[data-yt]');if(ya&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();openPlayer(ya);return}
+  if(e.target.closest('[data-close]')){closePlayer();return}
+  if(e.target.closest('#plDone')){if(cur){saveT();markDone(cur.id)}closePlayer();return}
   const g=e.target.closest('[data-go]');if(g){openPh(+g.dataset.go);return}
-  const f=e.target.closest('[data-f]');if(f){vf=+f.dataset.f;$('vSeg').querySelectorAll('button').forEach(c=>c.classList.toggle('on',c===f));moveTh();drawV();return}
+  const f=e.target.closest('[data-f]');if(f){vf=+f.dataset.f;$('vSeg').querySelectorAll('button').forEach(c=>c.classList.toggle('on',c===f));moveTh();drawV();paintV();return}
   const vfl=e.target.closest('[data-vf]');if(vfl){const b=$('vSeg').querySelector(`[data-f="${vfl.dataset.vf}"]`);if(b)b.click()}
   const ng=e.target.closest('#nowGo');if(ng&&ng.dataset.open!=null){e.preventDefault();openPh(+ng.dataset.open)}
 });
 document.addEventListener('pointermove',e=>{const g=e.target.closest&&e.target.closest('.g');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--x',(e.clientX-r.left)+'px');g.style.setProperty('--y',(e.clientY-r.top)+'px')},{passive:true});
-$('vSearch').addEventListener('input',drawV);
+$('vSearch').addEventListener('input',()=>{drawV();paintV()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closePlayer()});
+addEventListener('pagehide',()=>saveT());
 document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>addMin(b.dataset.add)));
 const addTyped=()=>{addMin($('addMin').value);$('addMin').value=''};
 $('addGo').addEventListener('click',addTyped);
@@ -778,10 +829,10 @@ navLinks.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s
 const segRo=new ResizeObserver(moveTh);segRo.observe($('vSeg'));
 
 const msg=t=>{$('ioMsg').textContent=t};
-const blank=()=>({k:{},v:{},c:{},w:{},n:{},l:{},p:{},q:{}});
+const blank=()=>({k:{},v:{},c:{},w:{},n:{},l:{},p:{},q:{},t:{}});
 const reloadAll=()=>{document.querySelectorAll('[data-n]').forEach(t=>{t.value=st.n[t.dataset.n]||''});drawC();drawL();refresh()};
 $('ioCopy').addEventListener('click',async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(st))));$('ioText').value=code;try{await navigator.clipboard.writeText(code);msg('Código copiado. Guarde em um lugar seguro.')}catch(e){$('ioText').select();msg('Código no campo acima: selecione e copie.')}});
-$('ioLoad').addEventListener('click',()=>{try{const s=JSON.parse(decodeURIComponent(escape(atob($('ioText').value.trim()))));if(!s||typeof s!=='object')throw 0;st=Object.assign(blank(),s);st.l=st.l||{};st.p=st.p||{};st.q=st.q||{};save();prevPct=null;reloadAll();msg('Progresso restaurado.')}catch(e){msg('Código inválido. Confira se copiou inteiro.')}});
+$('ioLoad').addEventListener('click',()=>{try{const s=JSON.parse(decodeURIComponent(escape(atob($('ioText').value.trim()))));if(!s||typeof s!=='object')throw 0;st=Object.assign(blank(),s);st.l=st.l||{};st.p=st.p||{};st.q=st.q||{};st.t=st.t||{};save();prevPct=null;reloadAll();msg('Progresso restaurado.')}catch(e){msg('Código inválido. Confira se copiou inteiro.')}});
 let armed=0;
 $('ioReset').addEventListener('click',()=>{if(!armed){armed=1;$('ioReset').textContent='Toque de novo para confirmar';setTimeout(()=>{armed=0;$('ioReset').textContent='Zerar tudo'},4000);return}armed=0;$('ioReset').textContent='Zerar tudo';st=blank();lastAdd=null;save();prevPct=null;reloadAll();msg('Progresso zerado.')});
 
