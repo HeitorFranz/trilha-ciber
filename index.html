@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trilha cibersegurança</title>
+<meta name="claude:search" content="Painel de estudos para aprender cibersegurança do zero até o pentest, em português. Mostra 8 fases numa linha de progresso, checklists de tópicos, 36 vídeos do YouTube, cursos gratuitos com certificado em ordem, registro de horas de estudo com sequência de dias, plataformas de prática, plano para abrir uma empresa e rotina semanal. Fundo azul-marinho profundo com azul-céu e rosa; parece um roadmap interativo ou um tracker de estudos.">
+<meta name="description" content="Trilha de estudos em cibersegurança do zero ao pentest: fases, cursos gratuitos em ordem, vídeos e registro de estudo.">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.5 12-15V7z' fill='%230a2540' stroke='%238fd3ff' stroke-width='2'/%3E%3Cpath d='m11 16 4 4 7-8' fill='none' stroke='%23ff5c8a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--pn:#0f2f50;--pn2:#133a61;--ln:#1f4a76;--ink:#fff;--mut:#a9c4dc;--sky:#8fd3ff;--pk:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+h1,h2,h3{margin:0;font-weight:300;line-height:1.05}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-weight:600;font-size:19px;line-height:1.25}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn.pk{background:var(--pk);border-color:var(--pk);color:#1a0a12;font-weight:600}
+.ck{appearance:none;width:22px;height:22px;flex:none;border:2px solid var(--mut);border-radius:6px;display:grid;place-items:center;cursor:pointer;margin:0}
+.ck:checked{background:var(--pk);border-color:var(--pk)}
+.ck:checked::after{content:"";width:10px;height:6px;border:solid #1a0a12;border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}
+.bar{height:6px;border-radius:3px;background:var(--ln);overflow:hidden}.bar i{display:block;height:100%;background:var(--sky);border-radius:3px;transition:width .3s}
+.bar.full i{background:var(--pk)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+nav .wrap{display:flex;gap:4px;align-items:center;padding:6px max(5vw,16px)}
+nav .brand{font-weight:700;margin-right:12px;white-space:nowrap}
+nav .links{display:flex;gap:2px;flex:1}
+nav .links a{color:var(--mut);text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-size:15px}
+nav .links a:hover{color:var(--ink);background:var(--pn)}
+nav .pct{font-weight:600;color:var(--pk);white-space:nowrap;padding-left:8px}
+</style>
+<nav><div class="wrap">
+  <span class="brand">Trilha ciber</span>
+  <div class="links scroll">
+    <a href="#fases">Fases</a><a href="#videos">Vídeos</a><a href="#cursos">Cursos</a><a href="#estudo">Horas</a><a href="#pratica">Prática</a><a href="#empresa">Empresa</a><a href="#rotina">Rotina</a><a href="#progresso">Progresso</a>
+  </div>
+  <span class="pct" id="navPct">0%</span>
+</div></nav>
+
+<style>
+.hero{padding-bottom:clamp(20px,3vw,40px)}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.top h1{font-size:clamp(40px,6vw,72px)}
+.top p{max-width:60ch;margin:14px 0 0}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.big b{font-size:clamp(56px,8vw,96px);font-weight:300;line-height:1;color:var(--pk)}
+.now{margin-top:10px;padding:16px;border-radius:14px;background:var(--pn);border:1px solid var(--ln)}
+.now .lbl{font-size:14px;color:var(--mut)}
+.now strong{display:block;font-size:20px;font-weight:600;margin:2px 0 12px}
+.nxt{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}.nxt .lbl{display:block;font-size:14px;color:var(--mut)}.nxt a{color:var(--sky);font-weight:600;text-decoration:none}
+.track{margin-top:clamp(28px,4vw,48px);position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.track::before{content:"";position:absolute;left:4%;right:4%;top:27px;height:3px;background:var(--ln);border-radius:2px}
+.st{position:relative;text-align:left;background:none;border:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.st .dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:600;background:var(--bg);border:3px solid var(--ln);color:var(--mut);position:relative}
+.st .dot svg{position:absolute;inset:-3px;width:56px;height:56px;transform:rotate(-90deg)}
+.st.go .dot{border-color:var(--sky);color:var(--sky)}
+.st.ok .dot{background:var(--pk);border-color:var(--pk);color:#1a0a12}
+.st .nm{font-weight:600;font-size:15px;line-height:1.25}
+.st .du{font-size:13px;color:var(--mut)}
+.st:hover .nm{color:var(--sky)}
+.warn{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px 18px;border-radius:14px;background:color-mix(in srgb,var(--pk) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--pk) 45%,var(--bg))}
+.warn svg{width:28px;height:28px;color:var(--pk)}
+.warn p{margin:0}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.track{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:24px}.track::before{display:none}}
+@media(max-width:480px){.track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Do zero ao pentest</h1>
+      <p class="mut">Sua trilha de estudos em cibersegurança: 8 fases, 36 vídeos, cursos gratuitos com certificado e prática legal. Marque cada item ao concluir. O progresso fica salvo neste navegador.</p>
+    </div>
+    <div>
+      <div class="big"><b id="heroPct">0%</b><span class="mut" id="heroCount">0 de 0 itens</span></div>
+      <div class="now">
+        <span class="lbl">Fase atual</span>
+        <strong id="nowName">—</strong>
+        <div class="bar" id="nowBar"><i style="width:0"></i></div>
+        <div class="nxt"><span class="lbl">Próximo curso</span><a href="#cursos" id="nxtC">—</a></div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn pk" id="nowGo" href="#fases">Continuar estudando</a><a class="btn" href="#estudo">Registrar estudo</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="track" id="track"></div>
+  <div class="warn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>
+    <p><strong>Só ataque o que é seu ou o que você tem autorização por escrito.</strong> Invadir sem permissão é crime (art. 154-A do Código Penal, Lei 12.737/2012). Pratique no seu laboratório e nas plataformas da seção Prática.</p>
+  </div>
+</div></header>
+
+<style>
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec-h p{margin:8px 0 0;max-width:62ch}
+.ph{border:1px solid var(--ln);border-radius:16px;background:var(--pn);margin-bottom:12px;overflow:hidden}
+.ph>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr) 140px 24px;gap:16px;align-items:center;padding:16px 18px;min-height:72px}
+.ph>summary::-webkit-details-marker{display:none}
+.ph .num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:600;border:2px solid var(--ln);color:var(--mut)}
+.ph.go .num{border-color:var(--sky);color:var(--sky)}
+.ph.ok .num{background:var(--pk);border-color:var(--pk);color:#1a0a12}
+.ph .ttl{font-weight:600;font-size:19px;line-height:1.25}
+.ph .sub{font-size:14px;color:var(--mut)}
+.ph .pc{font-size:14px;color:var(--mut);text-align:right}
+.ph .pc .bar{margin-top:6px}
+.ph .chev{transition:transform .2s;color:var(--mut)}
+.ph[open] .chev{transform:rotate(180deg)}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;padding:4px 18px 22px;border-top:1px solid var(--ln)}
+.body h4{margin:18px 0 8px;font-size:14px;font-weight:600;color:var(--mut)}
+.meta{margin-top:18px;padding:12px 14px;border-radius:10px;background:var(--bg);border-left:3px solid var(--pk);font-size:15px}
+ul.cl{list-style:none;margin:0;padding:0}
+ul.cl li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--ln) 60%,transparent)}
+ul.cl li label{flex:1;cursor:pointer;line-height:1.4;padding-top:1px}
+ul.cl li.done label{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--pk)}
+ul.cl .vm{font-size:13px;color:var(--mut);display:block;text-decoration:none}
+ul.cl a{text-decoration:none}ul.cl a:hover{text-decoration:underline}
+.res{display:flex;flex-wrap:wrap;gap:8px}
+.res a,.res span{font-size:14px;padding:6px 10px;border-radius:8px;background:var(--pn2);text-decoration:none;color:var(--ink)}
+textarea{width:100%;min-height:110px;resize:vertical;padding:12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);font-size:16px}
+@media(max-width:760px){.body{grid-template-columns:minmax(0,1fr)}.ph>summary{grid-template-columns:44px minmax(0,1fr) 24px}.ph .pc{display:none}}
+</style>
+<section class="band" id="fases" style="border-top:1px solid var(--ln)"><div class="wrap">
+  <div class="sec-h">
+    <div><h2>As 8 fases</h2><p class="mut">Só avance quando bater a meta da fase. Durações consideram cerca de 10 h de estudo por semana.</p></div>
+    <button class="btn" id="toggleAll" type="button">Abrir todas</button>
+  </div>
+  <div id="phases"></div>
+</div></section>
+
+<style>
+.vbg{background:#0d2b4a}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.tools input{flex:1 1 220px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);font-size:16px}
+.chips{display:flex;gap:6px}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--ln);background:transparent;color:var(--mut);white-space:nowrap}
+.chip.on{background:var(--sky);border-color:var(--sky);color:#06203a;font-weight:600}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.vc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:14px;border-radius:12px;background:var(--pn);border:1px solid var(--ln)}
+.vc.done{opacity:.62}
+.vc .n{font-size:13px;color:var(--mut)}
+.vc a{color:var(--ink);text-decoration:none;font-weight:600;line-height:1.3;display:block;margin:2px 0 4px}
+.vc a:hover{color:var(--sky)}
+.vc .m{font-size:13px;color:var(--mut);display:flex;gap:10px;flex-wrap:wrap}
+.tag{font-size:12px;padding:1px 7px;border-radius:6px;background:var(--pn2);color:var(--sky)}
+.empty{padding:24px;color:var(--mut)}
+</style>
+<section class="band vbg" id="videos"><div class="wrap">
+  <div class="sec-h">
+    <div><h2>Vídeos do YouTube</h2><p class="mut">36 vídeos na ordem de estudo. Os marcados EN são em inglês: ative a legenda automática em português.</p></div>
+    <span class="mut" id="vCount"></span>
+  </div>
+  <div class="tools">
+    <input id="vSearch" type="search" placeholder="Buscar vídeo ou canal" aria-label="Buscar vídeo ou canal">
+    <div class="chips scroll" id="vChips"></div>
+  </div>
+  <div class="vg" id="vList"></div>
+</div></section>
+
+<style>
+.path{display:flex;flex-direction:column;gap:0;position:relative}
+.cs{display:grid;grid-template-columns:56px minmax(0,1fr) 220px;gap:18px;align-items:start;padding:18px 0;border-bottom:1px solid var(--ln);position:relative}
+.cs .n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:19px;border:2px solid var(--ln);color:var(--mut);background:var(--bg);position:relative;z-index:1}
+.cs::before{content:"";position:absolute;left:24px;top:0;bottom:0;width:2px;background:var(--ln)}
+.cs:first-child::before{top:36px}.cs:last-child::before{bottom:auto;height:36px}
+.cs.st3 .n{background:var(--pk);border-color:var(--pk);color:#1a0a12}
+.cs.st1 .n,.cs.st2 .n{border-color:var(--sky);color:var(--sky)}
+.cs.here{background:linear-gradient(90deg,color-mix(in srgb,var(--sky) 10%,transparent),transparent 70%);border-radius:12px}
+.cs .who{font-size:14px;color:var(--mut)}
+.cs h3{margin:2px 0 6px}
+.cs h3 a{color:var(--ink);text-decoration:none}.cs h3 a:hover{color:var(--sky)}
+.cs .kv{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.cs p{margin:0;font-size:15px;color:var(--mut);max-width:62ch}
+.cs p b{color:var(--ink);font-weight:500}
+.here-b{display:inline-block;font-size:13px;font-weight:600;color:#1a0a12;background:var(--pk);padding:2px 9px;border-radius:6px;margin-left:8px;vertical-align:2px}
+.cs select{width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);font-size:16px}
+.extra{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:center;padding:16px 18px;border-radius:12px;border:1px dashed var(--ln)}
+.extra select{width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);font-size:16px}
+.notes{margin-top:22px;display:grid;gap:8px}
+.notes div{padding:12px 14px;border-radius:10px;background:var(--pn);font-size:15px}
+@media(max-width:760px){.cs{grid-template-columns:48px minmax(0,1fr)}.cs .sel{grid-column:2}.extra{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="cursos"><div class="wrap">
+  <div class="sec-h"><div><h2>Cursos em ordem</h2><p class="mut">Faça de cima para baixo. Todos gratuitos e com certificado. O destaque rosa mostra por onde seguir agora.</p></div><span class="mut" id="cCount"></span></div>
+  <div class="path" id="cList"></div>
+  <div class="extra" id="cExtra"></div>
+  <div class="notes">
+    <div><strong>Hackers do Bem</strong> abriu 25 mil vagas em 2026 (Nivelamento e Básico). Basta estar cursando ou ter concluído o ensino médio. As turmas abrem por período: se estiver fechado, comece pelo passo 2 e volte quando abrir.</div>
+    <div><strong>Google Cybersecurity Certificate</strong> (Coursera) é muito recomendado, mas é pago por assinatura. O Coursera tem auxílio financeiro mediante pedido.</div>
+    <div><strong>ISC2 Certified in Cybersecurity</strong>: o programa gratuito fechou novas inscrições em 20/05/2026. Não conte com ele.</div>
+  </div>
+</div></section>
+
+<style>
+.lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kp div{padding:16px;border-radius:14px;background:var(--pn);border:1px solid var(--ln)}
+.kp b{display:block;font-size:clamp(30px,4vw,44px);font-weight:300;line-height:1.05}
+.kp span{font-size:14px;color:var(--mut)}
+.kp .hot b{color:var(--pk)}
+.add{margin-top:14px;padding:18px;border-radius:14px;background:var(--pn2)}
+.add .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.add input{width:110px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);font-size:16px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:200px;padding:16px;border-radius:14px;background:var(--pn);border:1px solid var(--ln)}
+.dc{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.dc .bx{width:100%;max-width:44px;border-radius:6px 6px 2px 2px;background:var(--sky);min-height:2px}
+.dc.td .bx{background:var(--pk)}
+.dc .v{font-size:13px;color:var(--mut)}
+.dc .d{font-size:13px;color:var(--mut)}
+.dc.td .d{color:var(--ink);font-weight:600}
+.goal{margin-top:12px}
+.goal .t{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:6px}
+.goal .bar{height:10px;border-radius:5px}
+@media(max-width:820px){.lg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band vbg" id="estudo"><div class="wrap">
+  <div class="sec-h"><div><h2>Registro de estudo</h2><p class="mut">Anote o tempo de cada sessão. Meta: 10 horas por semana, sem quebrar a sequência.</p></div></div>
+  <div class="lg">
+    <div>
+      <div class="kp">
+        <div class="hot"><b id="kStreak">0</b><span>dias seguidos</span></div>
+        <div><b id="kToday">0 min</b><span>hoje</span></div>
+        <div><b id="kTotal">0 h</b><span>no total</span></div>
+      </div>
+      <div class="add">
+        <strong>Adicionar tempo de hoje</strong>
+        <div class="r">
+          <button class="btn" type="button" data-add="15">+15 min</button>
+          <button class="btn" type="button" data-add="30">+30 min</button>
+          <button class="btn" type="button" data-add="60">+1 h</button>
+          <input id="addMin" type="number" min="1" max="600" inputmode="numeric" placeholder="min" aria-label="Minutos">
+          <button class="btn pk" type="button" id="addGo">Adicionar</button>
+          <button class="btn" type="button" id="addUndo" disabled>Desfazer</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="days" id="days"></div>
+      <div class="goal"><div class="t"><span>Últimos 7 dias</span><span id="gTxt">0 de 10 h</span></div><div class="bar" id="gBar"><i style="width:0"></i></div></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.pc2{padding:18px;border-radius:14px;background:var(--pn);border:1px solid var(--ln);display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink)}
+.pc2:hover{border-color:var(--sky)}
+.pc2 .o{font-size:13px;color:var(--pk);font-weight:600}
+.pc2 b{font-size:19px;font-weight:600}
+.pc2 span{color:var(--mut);font-size:15px}
+.pc2 em{font-style:normal;font-size:13px;color:var(--sky);margin-top:auto}
+</style>
+<section class="band vbg" id="pratica"><div class="wrap">
+  <div class="sec-h"><div><h2>Onde praticar (legalmente)</h2><p class="mut">Use nesta ordem, do mais fácil ao mais difícil.</p></div></div>
+  <div class="pg" id="pList"></div>
+</div></section>
+
+<style>
+.emp{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px}
+.ladder{display:flex;flex-direction:column;gap:8px}
+.rung{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:14px 16px;border-radius:12px;background:var(--pn);border:1px solid var(--ln)}
+.rung .lv{min-width:84px;font-size:13px;color:var(--sky);padding-top:3px}
+.rung b{display:block;font-weight:600}
+.rung span{font-size:15px;color:var(--mut)}
+.rung:nth-child(5){border-color:var(--pk)}
+.docs{padding:20px;border-radius:14px;background:var(--pn2)}
+.docs ul{margin:10px 0 0;padding-left:20px}
+.docs li{margin:6px 0}
+.tip{margin-top:16px;padding:14px 16px;border-radius:12px;border:1px dashed var(--sky);font-size:15px}
+@media(max-width:820px){.emp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="empresa"><div class="wrap">
+  <div class="sec-h"><div><h2>Da trilha para a empresa</h2><p class="mut">Não espere dominar pentest para vender. Comece pelos serviços simples e suba conforme o conhecimento cresce.</p></div></div>
+  <div class="emp">
+    <div class="ladder">
+      <div class="rung"><span class="lv">A partir da fase 3</span><div><b>Diagnóstico básico para pequenas empresas</b><span>Checklist de senhas, MFA, backup, atualizações, antivírus, Wi-Fi e acessos, com relatório de prioridades.</span></div></div>
+      <div class="rung"><span class="lv">A partir da fase 3</span><div><b>Treinamento de funcionários</b><span>Phishing, senhas, golpes por WhatsApp. Fácil de vender e de entregar.</span></div></div>
+      <div class="rung"><span class="lv">Fase 6</span><div><b>Adequação à LGPD</b><span>Parte técnica com você, parte jurídica em parceria com um advogado.</span></div></div>
+      <div class="rung"><span class="lv">Fase 5</span><div><b>Varredura de vulnerabilidades</b><span>OpenVAS ou Nessus Essentials, com relatório explicando cada falha e a correção.</span></div></div>
+      <div class="rung"><span class="lv">Depois da fase 7</span><div><b>Pentest web e de rede</b><span>O serviço de maior valor. Só com prática sólida e certificação.</span></div></div>
+      <div class="tip">Nicho natural para começar: clientes que já precisam de site e transportadoras (dados fiscais, NF-e, sistemas de gestão). Ofereça "site + segurança".</div>
+    </div>
+    <div>
+      <div class="docs">
+        <h3>Documentos de todo trabalho ofensivo</h3>
+        <ul>
+          <li>Contrato de prestação de serviço e acordo de confidencialidade (NDA)</li>
+          <li>Carta de autorização assinada pelo responsável legal</li>
+          <li>Escopo: IPs, domínios e sistemas incluídos e excluídos, datas e horários</li>
+          <li>Regras de engajamento: o que pode e o que não pode (ex.: sem negação de serviço)</li>
+          <li>Relatório em duas partes: executivo (para o dono) e técnico (para a TI), com correções</li>
+        </ul>
+      </div>
+      <div class="docs" style="margin-top:12px;background:var(--pn)">
+        <h3>Formalizar e ganhar credibilidade</h3>
+        <ul>
+          <li>Fale com um contador sobre CNPJ e o CNAE de consultoria em segurança da informação</li>
+          <li>Certificações pagas mais citadas para pentest de entrada: eJPT (INE), CompTIA Security+ e SYCP (Solyd, em português). A OSCP vem mais à frente.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.rt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.week{display:flex;flex-direction:column;gap:8px}
+.day{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:12px;align-items:center;padding:12px 14px;border-radius:10px;background:var(--pn)}
+.day b{font-weight:600}
+.day .h{text-align:right;color:var(--sky);font-weight:600}
+.day .hb{grid-column:1/-1;height:4px;border-radius:2px;background:var(--ln)}
+.day .hb i{display:block;height:100%;background:var(--sky);border-radius:2px}
+@media(max-width:820px){.rt{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr) 60px}.day span:not(.h){grid-column:1/-1;order:3;font-size:15px;color:var(--mut)}}
+</style>
+<section class="band vbg" id="rotina"><div class="wrap">
+  <div class="sec-h"><div><h2>Rotina de 10 horas por semana</h2><p class="mut">Constância vale mais que intensidade.</p></div></div>
+  <div class="rt">
+    <div class="week" id="week"></div>
+    <div>
+      <h3 style="margin-bottom:8px">Primeira semana</h3>
+      <ul class="cl" id="firstWeek"></ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 48px;gap:12px;align-items:center;font-size:15px}
+.row .bar{height:10px;border-radius:5px}.row .bar i{border-radius:5px}
+.row b{font-weight:500;text-align:right}
+.io{padding:20px;border-radius:14px;background:var(--pn);border:1px solid var(--ln)}
+.io p{margin:6px 0 14px;font-size:15px}
+.io .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.msg{font-size:14px;color:var(--sky);min-height:20px;margin-top:8px}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--ln);color:var(--mut);font-size:14px}
+@media(max-width:820px){.prog{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,120px) minmax(0,1fr) 44px}}
+</style>
+<section class="band" id="progresso"><div class="wrap">
+  <div class="sec-h"><div><h2>Seu progresso</h2><p class="mut">Tópicos e vídeos concluídos por fase. Backup inclui cursos, horas e anotações.</p></div></div>
+  <div class="prog">
+    <div class="rows" id="rows"></div>
+    <div class="io">
+      <h3>Backup do progresso</h3>
+      <p class="mut">O progresso fica só neste navegador. Copie o código para guardar ou levar para outro aparelho, e cole aqui para restaurar.</p>
+      <textarea id="ioText" placeholder="Cole aqui o código de backup" aria-label="Código de backup"></textarea>
+      <div class="acts">
+        <button class="btn" id="ioCopy" type="button">Copiar progresso</button>
+        <button class="btn" id="ioLoad" type="button">Restaurar</button>
+        <button class="btn" id="ioReset" type="button">Zerar tudo</button>
+      </div>
+      <div class="msg" id="ioMsg" role="status"></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Trilha montada em dezembro de 2026. Vagas e status de cursos mudam: confira sempre no site oficial antes de se inscrever.</div></footer>
+
+<script>
+{
+const P=[
+{id:'f0',t:'Mentalidade e base de TI',d:'2 semanas',m:'VirtualBox instalado e primeira VM criada.',k:['Entender as áreas: red team, blue team, GRC, AppSec e forense','Ler o aviso de lei e ética e entender o art. 154-A','Instalar o VirtualBox','Criar a primeira VM Linux e tirar um snapshot','Criar um repositório no GitHub para as anotações'],r:[['Hackers do Bem (Nivelamento)','https://www.hackersdobem.org.br/bem-vindo']]},
+{id:'f1',t:'Redes',d:'2 meses',m:'Explicar o que acontece do clique até o site abrir.',k:['Modelo OSI e TCP/IP','Endereço IP, máscara e sub-redes','Portas TCP e UDP','NAT, ARP e roteamento','DNS e DHCP','HTTP, HTTPS e TLS','SSH e FTP','Capturar e ler tráfego no Wireshark'],r:[['Cisco Networking Basics','https://www.netacad.com/'],['Hackers do Bem','https://www.hackersdobem.org.br/bem-vindo']]},
+{id:'f2',t:'Linux e Windows',d:'1 a 2 meses',m:'OverTheWire Bandit até o nível 15.',k:['Navegar no terminal: cd, ls, find, grep','Permissões: chmod e chown','Usuários e grupos','Processos e serviços: ps e systemctl','Pipes e redirecionamento','Windows: usuários, grupos e registro','PowerShell básico','Conceito de Active Directory','OverTheWire Bandit até o nível 15'],r:[['OverTheWire Bandit','https://overthewire.org/wargames/bandit/'],['TryHackMe','https://tryhackme.com/']]},
+{id:'f3',t:'Fundamentos de segurança',d:'1 mês',m:'Cisco Introduction to Cybersecurity concluído, com badge.',k:['Tríade CIA: confidencialidade, integridade, disponibilidade','Tipos de ataque e de malware','Phishing e engenharia social','Criptografia simétrica e assimétrica','Hash e armazenamento de senhas','Autenticação e MFA','Firewall, VPN e IDS','Concluir Cisco Introduction to Cybersecurity'],r:[['Cisco Introduction to Cybersecurity','https://www.netacad.com/'],['Hackers do Bem (Básico)','https://www.hackersdobem.org.br/bem-vindo']]},
+{id:'f4',t:'Programação para segurança',d:'Contínuo',m:'Seu próprio scanner de portas em Python.',k:['Python: variáveis, funções e arquivos','Python: sockets e requests','Escrever um scanner de portas próprio','Escrever um script que lê e filtra logs','Bash: scripts de automação no Linux','Ler PHP e JavaScript o suficiente para achar falhas'],r:[['Você já tem C como base: Python vai rápido',null]]},
+{id:'f5',t:'Pentest (ataque)',d:'3 a 4 meses',m:'Trilha Jr Penetration Tester do TryHackMe ou Cisco Ethical Hacker.',k:['Montar o lab: Kali, Metasploitable e Juice Shop em rede isolada','Metodologia: escopo, reconhecimento, varredura, exploração, relatório','Reconhecimento e OSINT','Varredura com Nmap','Enumeração de serviços','OWASP Top 10','Burp Suite: proxy, repeater e intruder','SQL Injection e XSS nos labs da PortSwigger','Metasploit','Quebra de senha: Hydra e John','Escalada de privilégio no Linux','Escalada de privilégio no Windows','Escrever um relatório de pentest do seu lab','Concluir Jr Penetration Tester ou Cisco Ethical Hacker'],r:[['Cisco Ethical Hacker','https://www.netacad.com/courses/ethical-hacker?courseLang=en-US'],['PortSwigger Academy','https://portswigger.net/web-security'],['TryHackMe','https://tryhackme.com/']]},
+{id:'f6',t:'Defesa (blue team)',d:'2 meses',m:'Saber explicar a correção de cada falha que você explora.',k:['Ler e interpretar logs','SIEM no lab: Splunk ou Wazuh','Hardening de Linux e Windows','Backup e recuperação','Resposta a incidentes','MITRE ATT&CK','NIST CSF 2.0','Escrever a correção de cada falha que explorou'],r:[['Cisco Junior Cybersecurity Analyst','https://www.classcentral.com/course/cisco-networking-academy-junior-cybersecurity-analyst-534114']]},
+{id:'f7',t:'Negócio',d:'Ao final',m:'Primeiro serviço pago com autorização assinada.',k:['Modelo de contrato e NDA','Modelo de carta de autorização','Documento de escopo e regras de engajamento','Modelo de relatório executivo e técnico','Entender o básico da LGPD','Falar com um contador sobre CNPJ e CNAE','Montar a oferta de diagnóstico básico','Primeiro serviço pago com autorização assinada'],r:[['Veja a seção Empresa','#empresa']]}
+];
+const Y='https://www.youtube.com/watch?v=';
+const V=[
+[1,'Quer trabalhar com cibersegurança? Ouça isso primeiro','Douglas Lockshield','18:42',0,'vH5cMqCUNfQ'],
+[2,'Como eu aprenderia cibersegurança em 2026 (plano de 6 meses)','Douglas Lockshield','29:26',0,'3MAUxZyEu3M'],
+[3,'O que eu preciso saber para iniciar em cybersecurity?','Daniel Donda','14:59',0,'oyR4hCJhwMU'],
+[4,'Como começar em cybersecurity?','Daniel Donda','14:07',0,'1QYYgtadygI'],
+[5,'Conheça a profissão cibersegurança (documentário)','Hackone / Lucas Palma','15:27',0,'NBPOCB05o9E'],
+[6,"The hacker's roadmap",'NetworkChuck','',0,'5xWnmUEi1Qw',1],
+[7,'How I would learn cyber security if I could start over','UnixGuy','23:28',0,'4gr5m1xz0Ds',1],
+[8,'Como começar no hacking (do jeito certo)','YuriRDev','7:28',0,'qg7nuuI0EM0'],
+[9,'Redes de computadores explicadas como você nunca viu','Professora Nattane','16:51',1,'q0S75nKpmcw'],
+[10,'Tudo sobre redes: IP, DNS, DHCP, roteamento','Cyber Security Br','9:26',1,'z2vnQcb8nGI'],
+[11,'Redes de computadores para leigos','lowwryzen','10:38',1,'9cF7jk4fiak'],
+[12,'Protocolos de rede: FTP, SFTP, SSH e TLS','Perícia Hacker','8:51',1,'-9LzV4ZfczM'],
+[13,'Complete networking for cybersecurity beginners','Ismail','59:17',1,'MdPbxXDtkVs',1],
+[14,'30 comandos básicos do terminal Linux para ser hacker','Diolinux','33:46',2,'QZ2nyxzZXPY'],
+[15,'Por que hackers usam Kali Linux?','Diolinux','9:05',2,'ggVQNAcXok4'],
+[16,'Kali Linux passo a passo (Aulão 099)','Bruno Fraga','1:51:54',2,'0B6yXTJwLtI'],
+[17,'Masterclass de segurança da informação','Professora Nattane','41:23',3,'Gfh2bxe3hGU'],
+[18,'Curso de Segurança da Informação, Módulo 0','Curso em Vídeo','',3,'KvPtIl-Gz2E'],
+[19,'Harvard CS50 Intro to Cybersecurity, curso completo','freeCodeCamp','~8 h',3,'9HOpanT0GRs',1],
+[20,'O que é um SOC?','CyberSec Learning','7:45',3,'VXKeYSzvdhg'],
+[21,'Blue team vs red team','Sobrinho de TI','5:28',3,'U6QWU-ooYgw'],
+[22,'Lab de pentest com Kali e Metasploitable em rede isolada','Pyend','17:39',5,'3ru-P-bgpBY'],
+[23,'How to build a hacking lab','NetworkChuck','16:28',5,'mvsiuLzpx2E',1],
+[24,'Criando um laboratório de pesquisa em cybersecurity','Daniel Donda','23:20',5,'DX5JJKV1pDQ'],
+[25,'Curso completo: Introdução ao Hacking e Pentest 3.0','Solyd','3:37:14',5,'MdRN7CRkEF4'],
+[26,'Como usar o Nmap como um hacker de verdade','Solyd','15:58',5,'UjM8NBs_NiY'],
+[27,'Comandos básicos do Nmap no Kali Linux','LBtec','8:29',5,'rHQgxmmfL0s'],
+[28,'OWASP Top 10 2025 explicado','Solyd','13:35',5,'WYSXGax0r5w'],
+[29,'Dominando o Burp Suite','Solyd','14:04',5,'qOJmTB_9-3g'],
+[30,'Use o TryHackMe para ir do zero a útil','Douglas Lockshield','19:13',5,'3BP-xVwcBSw'],
+[31,'Do zero ao root: vencendo o desafio hacker','Técnicas de Invasão','36:33',5,'70DgUrBgYJ0'],
+[32,'Curso completo Ethical Hacking e Pentest, parte I','Empire Cybersecurity TV','10:49:53',5,'u9bvt-IvvQs'],
+[33,'Você aguentaria trabalhar no blue team?','Douglas Lockshield','31:15',6,'ejSN4YUt7oo'],
+[34,'Usando MITRE ATT&CK: tutorial completo','Gustavo Bessa','42:24',6,'1mf3De-UZkA'],
+[35,'NIST CSF 2.0: entenda de vez','Guru De Risco','17:23',6,'i4_Tkda9Yhs'],
+[36,'Processo de pentest passo a passo, visão de consultoria','InfoSec Pat','15:03',7,'h9h_lRmwGDc',1]
+];
+const C=[
+['hdb','Hackers do Bem: Nivelamento','RNP / MCTI','Português','Certificado','Fases 0 e 1','Comece aqui. Em português e feito para quem está no zero: nivela informática, lógica e redes.','https://www.hackersdobem.org.br/bem-vindo'],
+['cnet','Networking Basics','Cisco Networking Academy','Inglês','Badge Credly','Fase 1','Redes são a base de tudo. Faça junto com a trilha <b>Pre Security do TryHackMe</b>.','https://www.netacad.com/'],
+['hdb2','Hackers do Bem: Básico','RNP / MCTI','Português','Certificado','Fases 1 a 3','Continua a trilha em português com fundamentos de segurança. Pratique Linux no <b>OverTheWire Bandit</b> em paralelo.','https://www.hackersdobem.org.br/bem-vindo'],
+['cint','Introduction to Cybersecurity','Cisco Networking Academy','Inglês e português','Badge Credly','Fase 3','Cerca de 6 horas. Fecha os fundamentos e dá o primeiro badge internacional para o currículo.','https://www.netacad.com/'],
+['fort','Fortinet Certified Fundamentals','Fortinet Training Institute','Inglês','Certificado','Fase 3','Reforça os fundamentos com outra visão e soma mais um certificado. Pule se quiser ganhar tempo.',null],
+['cjca','Junior Cybersecurity Analyst','Cisco Networking Academy','Inglês','Badge Credly','Fases 3 e 6','Trilha de defesa: ameaças, logs e resposta a incidentes. Prepara para a prova CCST Cybersecurity.','https://www.classcentral.com/course/cisco-networking-academy-junior-cybersecurity-analyst-534114'],
+['ceh','Ethical Hacker','Cisco Networking Academy','Inglês','Badge Credly','Fase 5','Seu curso de pentest: escopo, reconhecimento, exploração e relatório. Faça junto com a <b>PortSwigger Academy</b> e a trilha <b>Jr Penetration Tester</b>.','https://www.netacad.com/courses/ethical-hacker?courseLang=en-US'],
+['hdb3','Hackers do Bem: próximos módulos','RNP / MCTI','Português','Certificado','Fase 5 em diante','Depois do Básico, siga os módulos mais avançados que o programa liberar.','https://www.hackersdobem.org.br/bem-vindo']
+];
+const CX=['dio','Bootcamp Cibersegurança','DIO (com patrocinadores)','Português','Certificado','Extra','Abre em edições com prazo. Quando abrir, encaixe onde estiver: não é pré-requisito.',null];
+const S=['Não iniciado','Inscrito','Em andamento','Concluído'];
+const PL=[
+['OverTheWire Bandit','Terminal Linux em formato de jogo','Grátis','Fase 2','https://overthewire.org/wargames/bandit/'],
+['TryHackMe','Salas guiadas: Pre Security, Cyber Security 101, Jr Penetration Tester','Muitas salas grátis','Fases 1 a 6','https://tryhackme.com/'],
+['PortSwigger Web Security Academy','Teoria e labs de falhas web com Burp Suite','Grátis','Fase 5','https://portswigger.net/web-security'],
+['picoCTF','Competições CTF para iniciantes','Grátis','Fases 3 a 5','https://picoctf.org/'],
+['Hack The Box','Máquinas mais difíceis, depois do TryHackMe','Plano gratuito limitado','Fase 5','https://www.hackthebox.com/'],
+['OWASP Juice Shop','Loja vulnerável para rodar no seu laboratório','Grátis','Fase 5','https://owasp.org/www-project-juice-shop/']
+];
+const W=[['Seg, qua, sex','Curso da fase atual + vídeos',1.5],['Ter, qui','Prática no TryHackMe ou OverTheWire',1],['Sábado','Laboratório próprio ou CTF',2],['Domingo','Revisão e anotações no GitHub',1]];
+const FW=['Inscrever-se no Hackers do Bem','Criar conta na Cisco Networking Academy e iniciar Introduction to Cybersecurity','Criar conta no TryHackMe e iniciar a trilha Pre Security','Assistir aos vídeos 1 a 5','Instalar o VirtualBox e criar a primeira VM com Linux','Criar um repositório no GitHub para registrar o que aprender'];
+
+const KEY='trilhaCiber.v1';
+let st={k:{},v:{},c:{},w:{},n:{},l:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vidsOf=i=>V.filter(v=>v[4]===i);
+const stat=i=>{const p=P[i],vs=vidsOf(i);const tot=p.k.length+vs.length;const done=p.k.filter((_,j)=>st.k[p.id+'-'+j]).length+vs.filter(v=>st.v[v[0]]).length;return{tot,done,pct:tot?Math.round(done*100/tot):0}};
+const chev='<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>';
+
+$('phases').innerHTML=P.map((p,i)=>{
+  const vs=vidsOf(i);
+  return `<details class="ph" id="ph-${p.id}"><summary>
+    <span class="num">${i}</span>
+    <span><span class="ttl">${esc(p.t)}</span><br><span class="sub">Fase ${i} · ${esc(p.d)}</span></span>
+    <span class="pc"><span data-pc="${i}">0%</span><span class="bar" data-pb="${i}"><i></i></span></span>${chev}</summary>
+    <div class="body">
+      <div>
+        <h4>O que estudar</h4>
+        <ul class="cl">${p.k.map((k,j)=>{const id=p.id+'-'+j;return `<li data-li="k:${id}"><input class="ck" type="checkbox" id="k-${id}" data-k="${id}"><label for="k-${id}">${esc(k)}</label></li>`}).join('')}</ul>
+        <div class="meta"><strong>Meta para avançar:</strong> ${esc(p.m)}</div>
+      </div>
+      <div>
+        ${vs.length?`<h4>Vídeos desta fase</h4><ul class="cl">${vs.map(v=>`<li data-li="v:${v[0]}"><input class="ck" type="checkbox" id="pv-${v[0]}" data-v="${v[0]}" aria-label="Assistido: ${esc(v[1])}"><label for="pv-${v[0]}"><a href="${Y+v[5]}" target="_blank" rel="noopener">${v[0]}. ${esc(v[1])}</a><span class="vm">${esc(v[2])}${v[3]?' · '+v[3]:''}${v[6]?' · EN':''}</span></label></li>`).join('')}</ul>`:''}
+        <h4>Onde estudar</h4>
+        <div class="res">${p.r.map(r=>r[1]?`<a href="${r[1]}"${r[1][0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(r[0])}</a>`:`<span>${esc(r[0])}</span>`).join('')}</div>
+        <h4>Minhas anotações</h4>
+        <textarea data-n="${p.id}" aria-label="Anotações da fase ${i}" placeholder="Comandos, dúvidas, links úteis..."></textarea>
+      </div>
+    </div></details>`}).join('');
+
+$('track').innerHTML=P.map((p,i)=>`<button class="st" type="button" data-go="${i}"><span class="dot">${i}<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26.5" fill="none" stroke="var(--sky)" stroke-width="3" stroke-dasharray="0 999" data-ring="${i}"/></svg></span><span class="nm">${esc(p.t)}</span><span class="du">${esc(p.d)}</span></button>`).join('');
+
+let vf=-1;
+const fl=['Todos',...P.map((p,i)=>'Fase '+i)];
+$('vChips').innerHTML=fl.map((f,i)=>`<button class="chip${i===0?' on':''}" type="button" data-f="${i-1}">${f}</button>`).join('');
+const drawV=()=>{
+  const q=$('vSearch').value.trim().toLowerCase();
+  const list=V.filter(v=>(vf<0||v[4]===vf)&&(!q||(v[1]+' '+v[2]).toLowerCase().includes(q)));
+  $('vList').innerHTML=list.length?list.map(v=>`<div class="vc${st.v[v[0]]?' done':''}"><input class="ck" type="checkbox" data-v="${v[0]}" ${st.v[v[0]]?'checked':''} aria-label="Assistido: ${esc(v[1])}"><div><span class="n">#${v[0]} · Fase ${v[4]}</span><a href="${Y+v[5]}" target="_blank" rel="noopener">${esc(v[1])}</a><span class="m"><span>${esc(v[2])}</span>${v[3]?`<span>${v[3]}</span>`:''}${v[6]?'<span class="tag">EN</span>':''}</span></div></div>`).join(''):'<div class="empty">Nenhum vídeo encontrado.</div>';
+  const d=V.filter(v=>st.v[v[0]]).length;$('vCount').textContent=d+' de '+V.length+' assistidos';
+};
+
+const selC=(c,s)=>`<select data-c="${c[0]}" aria-label="Status de ${esc(c[1])}">${S.map((o,i)=>`<option value="${i}"${i===s?' selected':''}>${o}</option>`).join('')}</select>`;
+const nextC=()=>C.findIndex(c=>(st.c[c[0]]|0)<3);
+const drawC=()=>{const nx=nextC();
+  $('cList').innerHTML=C.map((c,i)=>{const s=st.c[c[0]]|0;return `<div class="cs st${s}${i===nx?' here':''}"><span class="n">${i+1}</span><div><span class="who">${esc(c[2])}</span><h3>${c[7]?`<a href="${c[7]}" target="_blank" rel="noopener">${esc(c[1])}</a>`:esc(c[1])}${i===nx?'<span class="here-b">Agora</span>':''}</h3><div class="kv"><span class="tag">${c[3]}</span><span class="tag">${c[4]}</span><span class="tag">${c[5]}</span></div><p>${c[6]}</p></div><div class="sel">${selC(c,s)}</div></div>`}).join('');
+  const sx=st.c[CX[0]]|0;$('cExtra').innerHTML=`<div><span class="who mut" style="font-size:14px">${esc(CX[2])} · ${CX[5]}</span><h3 style="margin:2px 0 4px">${esc(CX[1])}</h3><p class="mut" style="margin:0;font-size:15px">${esc(CX[6])}</p></div>${selC(CX,sx)}`;
+  const done=C.filter(c=>(st.c[c[0]]|0)===3).length;$('cCount').textContent=done+' de '+C.length+' concluídos';
+  $('nxtC').textContent=nx<0?'Todos concluídos':(nx+1)+'. '+C[nx][1];
+};
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fm=m=>m>=60?(Math.floor(m/60)+' h'+(m%60?' '+(m%60):'')):(m+' min');
+let lastAdd=null;
+const drawL=()=>{const L=st.l||{},now=new Date(),td=ds(now);
+  let sk=0;const d=new Date(now);if(!L[td])d.setDate(d.getDate()-1);while(L[ds(d)]>0){sk++;d.setDate(d.getDate()-1)}
+  const tot=Object.values(L).reduce((a,b)=>a+b,0);
+  $('kStreak').textContent=sk;$('kToday').textContent=fm(L[td]||0);$('kTotal').textContent=(Math.round(tot/6)/10).toString().replace('.',',')+' h';
+  const wk=[];for(let i=6;i>=0;i--){const x=new Date(now);x.setDate(x.getDate()-i);wk.push([ds(x),x])}
+  const mx=Math.max(60,...wk.map(w=>L[w[0]]||0));const nm=['dom','seg','ter','qua','qui','sex','sáb'];
+  $('days').innerHTML=wk.map(([k,x])=>{const m=L[k]||0;return `<div class="dc${k===td?' td':''}"><span class="v">${m?fm(m):''}</span><span class="bx" style="height:${m/mx*100}%"></span><span class="d">${k===td?'hoje':nm[x.getDay()]}</span></div>`}).join('');
+  const ws=wk.reduce((a,w)=>a+(L[w[0]]||0),0);$('gTxt').textContent=fm(ws)+' de 10 h';const gb=$('gBar');gb.firstChild.style.width=Math.min(100,ws/6)+'%';gb.classList.toggle('full',ws>=600);
+  $('addUndo').disabled=!lastAdd;
+};
+const addMin=m=>{m=Math.round(+m);if(!(m>0&&m<=600))return;st.l=st.l||{};const k=ds(new Date());st.l[k]=(st.l[k]||0)+m;lastAdd=[k,m];save();drawL()};
+
+
+$('pList').innerHTML=PL.map((p,i)=>`<a class="pc2" href="${p[4]}" target="_blank" rel="noopener"><span class="o">Passo ${i+1} · ${p[3]}</span><b>${esc(p[0])}</b><span>${esc(p[1])}</span><em>${esc(p[2])}</em></a>`).join('');
+
+const mx=Math.max(...W.map(w=>w[2]));
+$('week').innerHTML=W.map(w=>`<div class="day"><b>${w[0]}</b><span>${w[1]}</span><span class="h">${String(w[2]).replace('.',',')} h</span><span class="hb"><i style="width:${w[2]/mx*100}%"></i></span></div>`).join('');
+$('firstWeek').innerHTML=FW.map((f,j)=>`<li data-li="w:${j}"><input class="ck" type="checkbox" id="w-${j}" data-w="${j}"><label for="w-${j}">${esc(f)}</label></li>`).join('');
+
+const refresh=()=>{
+  document.querySelectorAll('[data-k]').forEach(e=>{e.checked=!!st.k[e.dataset.k]});
+  document.querySelectorAll('[data-v]').forEach(e=>{e.checked=!!st.v[e.dataset.v]});
+  document.querySelectorAll('[data-w]').forEach(e=>{e.checked=!!st.w[e.dataset.w]});
+  document.querySelectorAll('[data-li]').forEach(li=>{const[t,id]=li.dataset.li.split(':');li.classList.toggle('done',!!st[t][id])});
+  let T=0,D=0,cur=-1;
+  P.forEach((p,i)=>{const s=stat(i);T+=s.tot;D+=s.done;if(cur<0&&s.pct<100)cur=i;
+    const ph=$('ph-'+p.id);ph.classList.toggle('ok',s.pct===100);ph.classList.toggle('go',s.pct>0&&s.pct<100);
+    document.querySelector(`[data-pc="${i}"]`).textContent=s.done+'/'+s.tot+' · '+s.pct+'%';
+    const pb=document.querySelector(`[data-pb="${i}"]`);pb.firstChild.style.width=s.pct+'%';pb.classList.toggle('full',s.pct===100);
+    const stb=document.querySelector(`[data-go="${i}"]`);stb.classList.toggle('ok',s.pct===100);stb.classList.toggle('go',s.pct>0&&s.pct<100);
+    const L=2*Math.PI*26.5;document.querySelector(`[data-ring="${i}"]`).setAttribute('stroke-dasharray',(s.pct<100?L*s.pct/100:0)+' 999');
+  });
+  const pct=T?Math.round(D*100/T):0;
+  $('heroPct').textContent=pct+'%';$('navPct').textContent=pct+'%';$('heroCount').textContent=D+' de '+T+' itens concluídos';
+  if(cur<0){$('nowName').textContent='Trilha concluída';$('nowBar').firstChild.style.width='100%';$('nowGo').href='#empresa';$('nowGo').textContent='Ir para a empresa'}
+  else{const s=stat(cur);$('nowName').textContent='Fase '+cur+' · '+P[cur].t;$('nowBar').firstChild.style.width=s.pct+'%';$('nowGo').href='#ph-'+P[cur].id;$('nowGo').dataset.open=cur;$('nowGo').textContent='Continuar estudando'}
+  $('rows').innerHTML=P.map((p,i)=>{const s=stat(i);return `<div class="row"><span>${i}. ${esc(p.t)}</span><span class="bar${s.pct===100?' full':''}"><i style="width:${s.pct}%"></i></span><b>${s.pct}%</b></div>`}).join('');
+  drawV();
+};
+
+document.querySelectorAll('[data-n]').forEach(t=>{t.value=st.n[t.dataset.n]||''});
+const openPh=i=>{const d=$('ph-'+P[i].id);d.open=true;d.scrollIntoView({block:'start'})};
+
+document.addEventListener('change',e=>{
+  const t=e.target,d=t.dataset;
+  if(d.k){st.k[d.k]=t.checked}else if(d.v){st.v[d.v]=t.checked}else if(d.w){st.w[d.w]=t.checked}
+  else if(d.c){st.c[d.c]=+t.value;save();drawC();return}else return;
+  save();refresh();
+});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.n){st.n[d.n]=e.target.value;save()}});
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){openPh(+g.dataset.go);return}
+  const f=e.target.closest('[data-f]');if(f){vf=+f.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===f));drawV();return}
+  if(e.target.closest('#nowGo')&&$('nowGo').dataset.open!=null&&$('nowGo').getAttribute('href')!=='#empresa'){e.preventDefault();openPh(+$('nowGo').dataset.open)}
+});
+$('vSearch').addEventListener('input',drawV);
+document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>addMin(b.dataset.add)));
+$('addGo').addEventListener('click',()=>{addMin($('addMin').value);$('addMin').value=''});
+$('addMin').addEventListener('keydown',e=>{if(e.key==='Enter'){addMin($('addMin').value);$('addMin').value=''}});
+$('addUndo').addEventListener('click',()=>{if(!lastAdd)return;const[k,m]=lastAdd;st.l[k]=Math.max(0,(st.l[k]||0)-m);if(!st.l[k])delete st.l[k];lastAdd=null;save();drawL()});
+let allOpen=false;
+$('toggleAll').addEventListener('click',()=>{allOpen=!allOpen;document.querySelectorAll('.ph').forEach(d=>d.open=allOpen);$('toggleAll').textContent=allOpen?'Fechar todas':'Abrir todas'});
+
+const msg=t=>{$('ioMsg').textContent=t};
+$('ioCopy').addEventListener('click',async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(st))));$('ioText').value=code;try{await navigator.clipboard.writeText(code);msg('Código copiado. Guarde em um lugar seguro.')}catch(e){$('ioText').select();msg('Código no campo acima: selecione e copie.')}});
+$('ioLoad').addEventListener('click',()=>{try{const s=JSON.parse(decodeURIComponent(escape(atob($('ioText').value.trim()))));if(!s||typeof s!=='object')throw 0;st=Object.assign({k:{},v:{},c:{},w:{},n:{},l:{}},s);save();drawL();document.querySelectorAll('[data-n]').forEach(t=>{t.value=st.n[t.dataset.n]||''});drawC();refresh();msg('Progresso restaurado.')}catch(e){msg('Código inválido. Confira se copiou inteiro.')}});
+let armed=0;
+$('ioReset').addEventListener('click',()=>{if(!armed){armed=1;$('ioReset').textContent='Clique de novo para confirmar';setTimeout(()=>{armed=0;$('ioReset').textContent='Zerar tudo'},4000);return}armed=0;$('ioReset').textContent='Zerar tudo';st={k:{},v:{},c:{},w:{},n:{},l:{}};lastAdd=null;save();drawL();document.querySelectorAll('[data-n]').forEach(t=>{t.value=''});drawC();refresh();msg('Progresso zerado.')});
+
+addEventListener('claude:export',e=>e.detail.setRows('#vList',V.map(v=>({'#':v[0],'Vídeo':v[1],'Canal':v[2],'Duração':v[3],'Fase':v[4],'Link':Y+v[5],'Assistido':st.v[v[0]]?'sim':'não'}))));
+
+drawC();drawL();refresh();
+}
+</script>
+</body>
+</html>
