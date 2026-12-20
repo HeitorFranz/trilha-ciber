@@ -9,6 +9,6 @@ Painel de estudos para aprender cibersegurança do zero ao pentest.
 - Plataformas de prática legal, plano para abrir a empresa e rotina semanal
 - Progresso salvo no navegador, com backup por código
 
-Site estático: um único `index.html`, sem build. Hospedado na Vercel.
+Site estático no estilo Apple (vidro líquido, anéis de progresso): um único `index.html`, sem build. Hospedado na Vercel.
 
 > Só ataque sistemas seus ou com autorização por escrito. Invadir sem permissão é crime (art. 154-A do Código Penal).
